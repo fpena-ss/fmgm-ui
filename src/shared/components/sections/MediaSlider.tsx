@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import type { MediaSlider as MediaSliderType } from "@interfaces/home";
+import { MediaRenderer } from "@shared/components/MediaRenderer";
 
 export const MediaSlider = ({ media }: { media: MediaSliderType }) => (
-    <div className="py-12 text-center">
+    <div id={media.anchorId || undefined} className="py-12 scroll-mt-20 text-center">
         {media.media?.url && (
-            <img 
-                src={`${import.meta.env.VITE_API_URL}${media.media.url}`}
+            <MediaRenderer
+                media={media.media}
                 alt={media.text}
                 className="max-w-2xl mx-auto rounded-lg border-2 border-fmgm-green"
             />

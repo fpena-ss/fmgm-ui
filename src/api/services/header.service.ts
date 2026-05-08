@@ -1,22 +1,25 @@
 import qs from 'qs';
 import { buildApiUrl } from '@api/helpers/preview';
+import { fetchJson } from '@api/helpers/fetchJson';
 
 export const getHeaderMenu = async () => {
     const query = qs.stringify({
         populate: {
             logo: {
-                fields: ['url'],
+                fields: ['url', 'alternativeText'],
             },
             links: {
                 populate: {
                     icon: {
                         fields: ['url'],
                     },
+                    subItems: {
+                        fields: ['title', 'url', 'openInNewTab'],
+                    },
                 },
             },
         },
     }, { encodeValuesOnly: true });
 
-    const response = await fetch(buildApiUrl('/api/header-menu', query));
-    return response.json();
+    return fetchJson(buildApiUrl('/api/header-menu', query));
 }

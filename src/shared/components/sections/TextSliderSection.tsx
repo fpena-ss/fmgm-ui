@@ -15,7 +15,7 @@ export const TextSliderSection = ({ slider }: { slider: TextSliderSectionType })
     } = useSlider(itemCount);
 
     return (
-        <div className="py-12 bg-fmgm-blue/5 rounded-xl">
+        <div id={slider.anchorId || undefined} className="py-12 scroll-mt-20 bg-fmgm-blue/5 rounded-xl">
             <h2 className="text-3xl font-bold text-fmgm-blue mb-8 text-center">{slider.title}</h2>
             <div 
                 ref={containerRef}

@@ -1,13 +1,24 @@
 import type { Logo } from "./shared";
 
 export type MenuLinkTypeEnum = 'link' | 'button';
+export type NavType = 'internal' | 'anchor' | 'external' | 'dropdown';
+
+export interface DropdownItem {
+    id: string;
+    title: string;
+    url: string;
+    openInNewTab: boolean;
+}
 
 export interface MenuLink {
     id: string;
     title: string;
-    url: string;
-    icon: string;
+    url?: string;
+    icon?: Logo;
     type: MenuLinkTypeEnum;
+    navType: NavType;
+    openInNewTab: boolean;
+    subItems?: DropdownItem[];
 }
 
 export interface Menu {
@@ -16,4 +27,3 @@ export interface Menu {
     logo: Logo;
     links: MenuLink[];
 }
-

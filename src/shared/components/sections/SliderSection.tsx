@@ -3,6 +3,7 @@ import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import type { SliderSection as SliderSectionType } from "@interfaces/home";
 import { useSlider } from "@shared/hooks/useSlider";
 import { SliderControls } from "@shared/components/SliderControls";
+import { MediaRenderer } from "@shared/components/MediaRenderer";
 
 export const SliderSection = ({ slider }: { slider: SliderSectionType }) => {
     const itemCount = slider.items?.length ?? 0;
@@ -17,7 +18,7 @@ export const SliderSection = ({ slider }: { slider: SliderSectionType }) => {
     } = useSlider(itemCount);
 
     return (
-        <div className="py-12">
+        <div id={slider.anchorId || undefined} className="py-12 scroll-mt-20">
             <h2 className="text-3xl font-bold text-fmgm-blue mb-8 text-center">{slider.title}</h2>
             <div 
                 ref={containerRef}
@@ -27,8 +28,8 @@ export const SliderSection = ({ slider }: { slider: SliderSectionType }) => {
                 {slider.items?.map((item) => (
                     <div key={item.id} className="shrink-0 w-72">
                         {item.media?.url && (
-                            <img 
-                                src={`${import.meta.env.VITE_API_URL}${item.media.url}`}
+                            <MediaRenderer
+                                media={item.media}
                                 alt={item.text}
                                 className="w-full h-48 object-cover rounded-lg border-2 border-fmgm-green"
                             />

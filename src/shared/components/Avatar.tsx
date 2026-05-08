@@ -5,6 +5,7 @@ export const Avatar = ({ url, alt }: { url: string, alt: string }) => {
                 src={url} 
                 alt={alt} 
                 className="w-full h-full object-cover"
+                loading="lazy"
             />
         </div>
     );

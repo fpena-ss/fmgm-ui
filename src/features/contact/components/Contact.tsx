@@ -4,6 +4,7 @@ import { useContactUsQuery } from "@api/queries/contact-us.query";
 import type { ContactUs as ContactUsType } from "@interfaces/contact-us";
 import { Loading } from "@shared/components/Loading";
 import { ErrorMessage } from "@shared/components/ErrorMessage";
+import { DynamicZone } from "@shared/components/sections/DynamicZone";
 
 export const Contact = () => {
     const { data, isLoading, error } = useContactUsQuery();
@@ -23,6 +24,7 @@ export const Contact = () => {
                         src={`${import.meta.env.VITE_API_URL}${contactUs.image.url}`} 
                         alt={contactUs?.image?.alt ?? ''} 
                         className="max-w-md mx-auto rounded-lg border-4 border-fmgm-green mb-12"
+                        loading="lazy"
                     />
                 )}
             </div>
@@ -62,9 +64,16 @@ export const Contact = () => {
                                 src={`${import.meta.env.VITE_API_URL}${contactUs.contactInfo.image.url}`} 
                                 alt={contactUs.contactInfo.image.alt ?? ''} 
                                 className="mt-6 max-w-[200px] mx-auto rounded-lg border-4 border-fmgm-green"
+                                loading="lazy"
                             />
                         )}
                     </div>
+                </div>
+            )}
+
+            {contactUs?.Body && contactUs.Body.length > 0 && (
+                <div className="max-w-7xl mx-auto px-6 mt-12">
+                    <DynamicZone components={contactUs.Body} />
                 </div>
             )}
         </section>

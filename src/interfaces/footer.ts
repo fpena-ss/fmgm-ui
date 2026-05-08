@@ -30,6 +30,12 @@ export interface Network {
     type: NetworkType;
 }
 
+export interface FooterPdf {
+    id: string;
+    url: string;
+    name: string;
+}
+
 export interface Info {
     id: number;
     legalInfo: LegalInfo;
@@ -37,6 +43,10 @@ export interface Info {
     copyright: string;
     icon: Logo[];
     networks: Network[];
+    politicaDatos?: FooterPdf | null;
+    autorizacionDatos?: FooterPdf | null;
+    esalUrl?: string | null;
+    esalLabel?: string | null;
 }
 
 export interface Footer {

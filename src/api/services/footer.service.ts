@@ -1,5 +1,6 @@
 import qs from 'qs';
 import { buildApiUrl } from '@api/helpers/preview';
+import { fetchJson } from '@api/helpers/fetchJson';
 
 export const getFooter = async () => {
     const query = qs.stringify({
@@ -28,11 +29,16 @@ export const getFooter = async () => {
                             },
                         },
                     },
+                    politicaDatos: {
+                        fields: ['url', 'name'],
+                    },
+                    autorizacionDatos: {
+                        fields: ['url', 'name'],
+                    },
                 },
             },
         },
     }, { encodeValuesOnly: true });
 
-    const response = await fetch(buildApiUrl('/api/footer', query));
-    return response.json();
+    return fetchJson(buildApiUrl('/api/footer', query));
 }
