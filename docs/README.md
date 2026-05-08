@@ -1,0 +1,13 @@
+# Documentación — fmgm-ui (Frontend)
+
+Documentación técnica del frontend React del proyecto FMGM.
+
+| Documento | Descripción |
+|-----------|-------------|
+| [Inicio rápido](./inicio-rapido.md) | Cómo correr ambos proyectos en local desde cero |
+| [Arquitectura](./arquitectura.md) | Diagrama del sistema, flujo de datos y decisiones técnicas |
+| [Frontend](./frontend.md) | Rutas, features, providers, hooks, alias y capa de datos |
+| [Dynamic Zones](./dynamic-zones.md) | Componentes de contenido dinámico: uso y extensión |
+| [Guía de desarrollo](./guia-desarrollo.md) | Convenciones, flujos de trabajo y cómo extender el proyecto |
+
+Para documentación del backend, ver [`fmgm-server/docs/`](../../fmgm-server/docs/README.md).
