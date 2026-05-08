@@ -1,5 +1,6 @@
 import type { BlocksContent } from "@strapi/blocks-react-renderer";
 import type { Logo } from "./shared";
+import type { BodyComponent } from "./home";
 
 export interface ContactInfo {
     id: string;
@@ -15,5 +16,6 @@ export interface ContactUs {
         image: Logo | null;
         body: BlocksContent;
         contactInfo: ContactInfo;
+        Body?: BodyComponent[];
     }
 }

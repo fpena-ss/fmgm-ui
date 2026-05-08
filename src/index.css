@@ -34,3 +34,12 @@
 .prose a:hover {
   color: var(--color-fmgm-lime);
 }
+
+/* Fix: Tailwind preflight rompe el posicionamiento de tiles de Leaflet */
+.leaflet-tile,
+.leaflet-tile-container img,
+.leaflet-zoom-animated img {
+  display: inline !important;
+  max-width: none !important;
+  width: auto !important;
+}

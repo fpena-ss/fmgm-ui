@@ -4,6 +4,6 @@ import { getHome } from "@api/services/home.service";
 export const useHomeQuery = () => {
     return useQuery({
         queryKey: ["home"],
-        queryFn: async () => await getHome(),
+        queryFn: getHome,
     });
 }

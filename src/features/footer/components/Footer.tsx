@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { EnvelopeIcon, PhoneIcon } from "@heroicons/react/24/outline";
+import { EnvelopeIcon, PhoneIcon, ArrowDownTrayIcon, ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 import { useFooterQuery } from "@api/queries/footer.query";
 import type { Info, FooterLink, Network, NetworkType } from "@interfaces/footer";
 import { InstagramIcon, FacebookIcon, LinkedInIcon, LinkIcon } from "@shared/components/icons/SocialIcons";
@@ -18,6 +18,7 @@ const NetworkIcon = ({ network }: { network: Network }) => {
                 src={`${import.meta.env.VITE_API_URL}${network.icon.url}`}
                 alt={network.text || network.type}
                 className="w-6 h-6 object-contain"
+                loading="lazy"
             />
         );
     }
@@ -86,6 +87,7 @@ export const Footer = () => {
                                             src={`${import.meta.env.VITE_API_URL}${icon.url}`}
                                             alt={icon.alt || 'Icon'}
                                             className="w-full h-full object-contain"
+                                            loading="lazy"
                                         />
                                     </div>
                                 ))}
@@ -111,7 +113,47 @@ export const Footer = () => {
                     </div>
                 </div>
 
-                <div className="mt-10 pt-6 border-t border-fmgm-green/30">
+                {(footer.politicaDatos || footer.autorizacionDatos || footer.esalUrl) && (
+                    <div className="mt-8 pt-6 border-t border-fmgm-green/30 flex flex-wrap justify-center gap-4">
+                        {footer.politicaDatos && (
+                            <a
+                                href={`${import.meta.env.VITE_API_URL}${footer.politicaDatos.url}`}
+                                download={footer.politicaDatos.name}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 text-fmgm-green hover:text-fmgm-lime transition-colors text-sm"
+                            >
+                                <ArrowDownTrayIcon className="w-4 h-4" />
+                                Política de tratamiento de datos
+                            </a>
+                        )}
+                        {footer.autorizacionDatos && (
+                            <a
+                                href={`${import.meta.env.VITE_API_URL}${footer.autorizacionDatos.url}`}
+                                download={footer.autorizacionDatos.name}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 text-fmgm-green hover:text-fmgm-lime transition-colors text-sm"
+                            >
+                                <ArrowDownTrayIcon className="w-4 h-4" />
+                                Autorización para el tratamiento de datos
+                            </a>
+                        )}
+                        {footer.esalUrl && (
+                            <a
+                                href={footer.esalUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 text-fmgm-green hover:text-fmgm-lime transition-colors text-sm"
+                            >
+                                <ArrowTopRightOnSquareIcon className="w-4 h-4" />
+                                {footer.esalLabel ?? 'Actualización en ESAL'}
+                            </a>
+                        )}
+                    </div>
+                )}
+
+                <div className="mt-6 pt-6 border-t border-fmgm-green/30">
                     <p className="text-center text-fmgm-green text-sm">
                         {footer.copyright}
                     </p>

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { BlocksRenderer, type BlocksContent } from '@strapi/blocks-react-renderer';
 import type { Section as SectionType } from "@interfaces/home";
+import { MediaRenderer } from "@shared/components/MediaRenderer";
 
 export const Section = ({ section }: { section: SectionType }) => {
     const hasImages = section.images?.length > 0;
@@ -9,14 +10,16 @@ export const Section = ({ section }: { section: SectionType }) => {
     const showHorizontalLayout = isHorizontal && hasImages;
 
     return (
-        <div className={`py-12 ${showHorizontalLayout ? 'flex flex-col md:flex-row gap-8 items-center' : ''}`}>
+        <div
+            id={section.anchorId || undefined}
+            className={`py-12 scroll-mt-20 ${showHorizontalLayout ? 'flex flex-col md:flex-row gap-8 items-center' : ''}`}
+        >
             {isImageFirst && hasImages && (
                 <div className={`${showHorizontalLayout ? 'md:w-1/2' : 'mb-8'} flex flex-wrap gap-4 justify-center`}>
                     {section.images.map((img) => (
-                        <img 
+                        <MediaRenderer
                             key={img.id}
-                            src={`${import.meta.env.VITE_API_URL}${img.url}`}
-                            alt=""
+                            media={img}
                             className="max-w-sm rounded-lg border-2 border-fmgm-green"
                         />
                     ))}
@@ -47,10 +50,9 @@ export const Section = ({ section }: { section: SectionType }) => {
             {!isImageFirst && hasImages && (
                 <div className={`${showHorizontalLayout ? 'md:w-1/2' : 'mt-8'} flex flex-wrap gap-4 justify-center`}>
                     {section.images.map((img) => (
-                        <img 
+                        <MediaRenderer
                             key={img.id}
-                            src={`${import.meta.env.VITE_API_URL}${img.url}`}
-                            alt=""
+                            media={img}
                             className="max-w-sm rounded-lg border-2 border-fmgm-green"
                         />
                     ))}

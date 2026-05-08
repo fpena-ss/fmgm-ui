@@ -4,6 +4,6 @@ import { getAboutUs } from "@api/services/about-us.service";
 export const useAboutUsQuery = () => {
     return useQuery({
         queryKey: ["about-us"],
-        queryFn: async () => await getAboutUs(),
+        queryFn: getAboutUs,
     });
 }

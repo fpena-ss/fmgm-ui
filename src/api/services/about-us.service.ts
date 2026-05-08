@@ -1,15 +1,22 @@
 import qs from 'qs';
 import { buildApiUrl } from '@api/helpers/preview';
+import { bodyPopulate } from '@api/helpers/bodyPopulate';
+import { fetchJson } from '@api/helpers/fetchJson';
 
 export const getAboutUs = async () => {
     const query = qs.stringify({
         populate: {
-            images: {
-                fields: ['url'],
+            secciones: {
+                populate: {
+                    imagenes: {
+                        fields: ['url', 'name', 'alternativeText'],
+                    },
+                    videosEmbedded: '*',
+                },
             },
+            Body: bodyPopulate,
         },
     }, { encodeValuesOnly: true });
 
-    const response = await fetch(buildApiUrl('/api/about-us', query));
-    return response.json();
+    return fetchJson(buildApiUrl('/api/about-us', query));
 }

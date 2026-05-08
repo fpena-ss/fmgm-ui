@@ -1,9 +1,163 @@
-import { useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import { useState, useRef, useEffect } from "react";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Bars3Icon, XMarkIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
 import { useHeaderQuery } from "@api/queries/header.query";
-import type { Menu, MenuLink } from "@interfaces/menu";
+import type { Menu, MenuLink, DropdownItem } from "@interfaces/menu";
 import { Avatar } from "@shared/components/Avatar";
+
+const NavLink = ({
+    link,
+    mobile = false,
+    onClose,
+}: {
+    link: MenuLink;
+    mobile?: boolean;
+    onClose: () => void;
+}) => {
+    const [dropdownOpen, setDropdownOpen] = useState(false);
+    const dropdownRef = useRef<HTMLLIElement>(null);
+    const navigate = useNavigate();
+    const { location } = useRouterState();
+
+    useEffect(() => {
+        if (!dropdownOpen) return;
+        const handleClick = (e: MouseEvent) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+                setDropdownOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClick);
+        return () => document.removeEventListener('mousedown', handleClick);
+    }, [dropdownOpen]);
+
+    const baseClass = mobile
+        ? "block text-fmgm-green hover:text-fmgm-lime transition-colors py-2 text-lg text-center w-full"
+        : "text-fmgm-green hover:text-fmgm-lime transition-colors text-sm font-medium";
+
+    const handleAnchorClick = () => {
+        onClose();
+        const anchorId = link.url?.replace(/^#/, '') ?? '';
+        if (location.pathname === '/') {
+            const el = document.getElementById(anchorId);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            navigate({ to: '/' }).then(() => {
+                setTimeout(() => {
+                    const el = document.getElementById(anchorId);
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 300);
+            });
+        }
+    };
+
+    if (link.navType === 'dropdown') {
+        const items: DropdownItem[] = link.subItems ?? [];
+        return (
+            <li ref={dropdownRef} className="relative">
+                <button
+                    onClick={() => setDropdownOpen((v) => !v)}
+                    className={`${baseClass} flex items-center gap-1`}
+                >
+                    {link.title}
+                    <ChevronDownIcon
+                        className={`w-4 h-4 transition-transform ${dropdownOpen ? 'rotate-180' : ''}`}
+                    />
+                </button>
+                {dropdownOpen && (
+                    <ul className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-fmgm-blue border border-fmgm-green/30 rounded-xl shadow-xl z-50 overflow-hidden">
+                        {items.length === 0 ? (
+                            <li className="px-4 py-3 text-fmgm-green/50 text-sm text-center">
+                                Sin elementos
+                            </li>
+                        ) : (
+                            items.map((item) => {
+                                const abs = item.url.startsWith('/') || item.url.startsWith('http') ? item.url : `/${item.url}`;
+                                const isExternal = item.url.startsWith('http');
+                                return (
+                                    <li key={item.id}>
+                                        {isExternal || item.openInNewTab ? (
+                                            <a
+                                                href={abs}
+                                                target={item.openInNewTab ? '_blank' : '_self'}
+                                                rel="noopener noreferrer"
+                                                onClick={() => { setDropdownOpen(false); onClose(); }}
+                                                className="block px-5 py-3 text-sm text-fmgm-green hover:bg-fmgm-green/10 hover:text-fmgm-lime transition-colors border-b border-fmgm-green/10 last:border-0"
+                                            >
+                                                {item.title}
+                                            </a>
+                                        ) : (
+                                            <a
+                                                href={abs}
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    setDropdownOpen(false);
+                                                    onClose();
+                                                    navigate({ to: abs as '/' });
+                                                }}
+                                                className={`block px-5 py-3 text-sm transition-colors border-b border-fmgm-green/10 last:border-0 ${
+                                                    location.pathname === abs
+                                                        ? 'text-fmgm-lime font-semibold bg-fmgm-green/10'
+                                                        : 'text-fmgm-green hover:bg-fmgm-green/10 hover:text-fmgm-lime'
+                                                }`}
+                                            >
+                                                {item.title}
+                                            </a>
+                                        )}
+                                    </li>
+                                );
+                            })
+                        )}
+                    </ul>
+                )}
+            </li>
+        );
+    }
+
+    if (link.navType === 'anchor') {
+        return (
+            <li>
+                <button onClick={handleAnchorClick} className={baseClass}>
+                    {link.title}
+                </button>
+            </li>
+        );
+    }
+
+    if (link.navType === 'external') {
+        return (
+            <li>
+                <a
+                    href={link.url}
+                    target={link.openInNewTab ? '_blank' : '_self'}
+                    rel="noopener noreferrer"
+                    onClick={onClose}
+                    className={baseClass}
+                >
+                    {link.title}
+                </a>
+            </li>
+        );
+    }
+
+    const url = link.url ?? '/';
+    const absoluteUrl = url.startsWith('/') || url.startsWith('http') ? url : `/${url}`;
+
+    return (
+        <li>
+            <a
+                href={absoluteUrl}
+                onClick={(e) => {
+                    e.preventDefault();
+                    onClose();
+                    navigate({ to: absoluteUrl as '/' });
+                }}
+                className={`${baseClass} ${location.pathname === absoluteUrl ? 'text-fmgm-lime! font-semibold' : ''}`}
+            >
+                {link.title}
+            </a>
+        </li>
+    );
+};
 
 export const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -12,7 +166,7 @@ export const Header = () => {
 
     if (!menu) return null;
 
-    const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+    const toggleMenu = () => setIsMenuOpen((v) => !v);
     const closeMenu = () => setIsMenuOpen(false);
 
     return (
@@ -26,22 +180,14 @@ export const Header = () => {
                 </Link>
 
                 <nav className="hidden md:flex justify-end gap-4">
-                    <ul className="flex gap-6">
+                    <ul className="flex gap-6 items-center">
                         {menu.links.map((link: MenuLink) => (
-                            <li key={link.id} className="text-sm font-medium">
-                                <Link 
-                                    to={link.url} 
-                                    className="text-fmgm-green hover:text-fmgm-lime transition-colors" 
-                                    activeProps={{ className: "text-fmgm-lime font-semibold" }}
-                                >
-                                    {link.title}
-                                </Link>
-                            </li>
+                            <NavLink key={link.id} link={link} onClose={closeMenu} />
                         ))}
                     </ul>
                 </nav>
 
-                <button 
+                <button
                     className="md:hidden text-fmgm-lime p-2"
                     onClick={toggleMenu}
                     aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
@@ -58,20 +204,11 @@ export const Header = () => {
                 <nav className="md:hidden bg-fmgm-blue border-t border-fmgm-green/30 px-6 py-4">
                     <ul className="flex flex-col gap-4 items-center">
                         {menu.links.map((link: MenuLink) => (
-                            <li key={link.id}>
-                                <Link 
-                                    to={link.url} 
-                                    className="block text-fmgm-green hover:text-fmgm-lime transition-colors py-2 text-lg text-center"
-                                    activeProps={{ className: "text-fmgm-lime font-semibold" }}
-                                    onClick={closeMenu}
-                                >
-                                    {link.title}
-                                </Link>
-                            </li>
+                            <NavLink key={link.id} link={link} mobile onClose={closeMenu} />
                         ))}
                     </ul>
                 </nav>
             )}
         </header>
-    )
-}
+    );
+};
