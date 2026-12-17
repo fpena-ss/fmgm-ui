@@ -203,7 +203,7 @@ export const Header = () => {
                             alt={menu.title}
                             className="w-14 h-14 md:w-20 md:h-20 object-contain brightness-0 invert"
                         />
-                        <h1 className="hidden 2xl:block text-lg md:text-xl font-semibold text-white whitespace-nowrap">{menu.title}</h1>
+                        <h1 className="block xl:hidden 2xl:block text-lg md:text-xl font-semibold text-white whitespace-nowrap">{menu.title}</h1>
                     </div>
                 </Link>
 
