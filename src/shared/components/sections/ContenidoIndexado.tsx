@@ -46,7 +46,7 @@ const VideoEmbedCard = ({ video }: { video: VideoEmbed }) => (
 const SectionContent = ({ section, columnas, separar }: { section: IndexedSection; columnas: ColumnasImagenes; separar: boolean }) => (
     <section
         id={section.anchorId}
-        className={`scroll-mt-28 py-12 ${separar ? 'border-b border-fmgm-green/20 last:border-0' : ''}`}
+        className={`scroll-mt-36 py-12 ${separar ? 'border-b border-fmgm-green/20 last:border-0' : ''}`}
     >
         <h2 className="text-3xl md:text-4xl font-bold text-fmgm-blue mb-6">{section.titulo}</h2>
 
@@ -142,13 +142,13 @@ export const ContenidoIndexado = ({
     );
 
     return (
-        <div id={anchorId ?? undefined} ref={containerRef} className="max-w-7xl mx-auto px-6 py-12 scroll-mt-28">
+        <div id={anchorId ?? undefined} ref={containerRef} className="max-w-7xl mx-auto px-6 py-12 scroll-mt-36">
             {titulo && <h2 className="sec-title text-3xl md:text-5xl font-bold text-fmgm-blue mb-8">{titulo}</h2>}
 
             <div className={`flex gap-12 ${posicion === 'derecha' ? 'flex-row-reverse' : ''}`}>
                 {hayIndice && lateral && (
                     <aside className="hidden lg:block w-64 shrink-0">
-                        <nav className="sticky top-28 space-y-1" aria-label={rotulo}>
+                        <nav className="sticky top-40 space-y-1" aria-label={rotulo}>
                             <p className="text-xs font-semibold text-fmgm-green/60 uppercase tracking-widest mb-4">{rotulo}</p>
                             {secciones.map((s) => (
                                 <button
