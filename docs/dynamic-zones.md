@@ -113,6 +113,27 @@ El usuario puede cambiar la vista desde la UI con el selector `VistaSelectorProd
 
 ---
 
+### `sections.contenido-indexado` — Contenido con índice
+
+Texto largo dividido en secciones, con un índice (“Contenido”) que resalta la sección visible y salta al tocar una entrada. Es el componente de “Quiénes somos”, parametrizable para usarse en cualquier página.
+
+**Schema**: `fmgm-server/src/components/sections/contenido-indexado.json`
+
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| `titulo` | String | Título opcional sobre el bloque |
+| `tituloIndice` | String (default `Contenido`) | Encabezado del índice |
+| `posicionIndice` | Enum (`izquierda`, `derecha`, `arriba`, `oculto`) | Dónde va el índice; en móvil siempre son chips arriba |
+| `columnasImagenes` | Enum (`una`, `dos`, `tres`) | Columnas de la galería de cada sección |
+| `separarSecciones` | Boolean (default `true`) | Línea entre secciones |
+| `secciones` | `about.indexed-section` (repetible) | `titulo`, `anchorId`, `cuerpo` (blocks), `imagenes`, `videosEmbedded` |
+| `estilo` | `sections.estilo` | Fondo, texto, espaciado |
+| `anchorId` | String | ID para navegación directa |
+
+**Componente React**: `src/shared/components/sections/ContenidoIndexado.tsx` (props iguales a los campos). La página `about-us` lo usa directamente con su campo `secciones`. Ejemplo de uso en la página de pruebas `/p/prueba-componentes`.
+
+---
+
 ### `sections.galeria-documentos` — Galería de Documentos
 
 Lista de archivos PDF descargables con botón "Abrir documento".

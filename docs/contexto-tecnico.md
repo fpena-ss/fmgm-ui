@@ -6,7 +6,7 @@ El workspace es una carpeta con dos repositorios git independientes:
 
 | Repo | Rol | Dev |
 |------|-----|-----|
-| `fmgm-server` | CMS headless Strapi 5.33.3 | `http://localhost:1337` (admin en `/admin`) |
+| `fmgm-server` | CMS headless Strapi 5.67.0 | `http://localhost:1337` (admin en `/admin`) |
 | `fmgm-ui` | SPA React 19 | `http://localhost:5173` |
 
 Strapi es la fuente de verdad del contenido. React no tiene base de datos propia: pide JSON a la REST API y renderiza.
@@ -15,9 +15,9 @@ Strapi es la fuente de verdad del contenido. React no tiene base de datos propia
 
 ## Stack
 
-**Backend.** Node ≥ 20, Strapi 5.33.3, TypeScript, SQLite (`better-sqlite3`) en desarrollo y PostgreSQL (`pg`) en producción. Plugin local `src/plugins/color-picker` (`react-colorful`) para el tema. Usuarios y permisos con `@strapi/plugin-users-permissions`.
+**Backend.** Node ≥ 22.19 (fijado con `.node-version` y `engines`), Strapi 5.67.0, TypeScript, SQLite (`better-sqlite3`) en desarrollo y PostgreSQL (`pg`) en producción. Plugin local `src/plugins/color-picker` (`react-colorful`) para el tema. Usuarios y permisos con `@strapi/plugin-users-permissions`. Gestor de paquetes: **npm** (`package-lock.json`).
 
-**Frontend.** React 19.2, TypeScript ~5.9, Vite (override `rolldown-vite` 7.2.2), TanStack Router 1.136 (file-based, code splitting), TanStack Query 5.90, Tailwind CSS 4.1, `@strapi/blocks-react-renderer` para rich text, Leaflet / react-leaflet para mapas, Heroicons, `qs` para query strings de Strapi.
+**Frontend.** Node ≥ 22.12, React 19.3, TypeScript ~5.9, Vite 8 con `@vitejs/plugin-react` 6, TanStack Router 1.171 (file-based, code splitting), TanStack Query 5.108, Tailwind CSS 4.3, ESLint 10, pnpm, `@strapi/blocks-react-renderer` para rich text, Leaflet / react-leaflet para mapas, Heroicons, `qs` para query strings de Strapi.
 
 ---
 
@@ -103,9 +103,9 @@ Rutas (archivo en `src/routes/` = URL):
 | Ruta | Pantalla |
 |------|----------|
 | `/` | Home: `Body` de `inicio` vía `DynamicZone`. |
-| `/about-us` | Nosotros. |
+| `/about-us` | Nosotros: banner + `sections.contenido-indexado` (campo `secciones` propio de la página) + `Body`. |
 | `/contact` | Contacto. |
-| `/tienda` | Catálogo + `Body`. La vista inicial llega async: `useState('grid')` y `useEffect` cuando llega `config.vista`. |
+| `/tienda` | Catálogo + `Body`. La vista inicial sale de `config.vista` (por defecto `grid`); lo que elija la persona en el selector prevalece. |
 | `/lineas/$slug` | Línea, descripción, proyectos, `Body`. |
 | `/p/$slug` | Página genérica: solo `Body`. |
 
@@ -126,6 +126,7 @@ La usan `inicio`, `about-us`, `contact-us`, `tienda`, `linea` y `pagina`. Mismos
 | `sections.media-slider` | Un medio con texto y link. |
 | `sections.text-slider-section` | Slider solo texto. |
 | `sections.lista-productos` | Catálogo embebido. `vista` es el default; el usuario puede cambiarla en la UI. |
+| `sections.contenido-indexado` | Texto largo con índice lateral (o arriba) que sigue el scroll; cada sección tiene título, texto, imágenes y videos. Es el bloque de “Quiénes somos”. |
 | `sections.galeria-documentos` | PDFs (`sections.documento`). |
 | `sections.formulario-embebido` | iframe (Google/Microsoft Forms). `url`, `altura`. |
 | `sections.mapa` | Si hay `urlEmbebida`, iframe. Si hay lat/lng, Leaflet. Si no, mensaje de configuración. |
@@ -151,6 +152,18 @@ Para un bloque nuevo, en este orden:
 - Páginas nuevas “de contenido” no necesitan ruta: se crean como `pagina` en el admin y viven en `/p/:slug`. Una ruta de archivo solo hace falta si la pantalla tiene estructura fija.
 - Borradores: `?preview=true&status=draft`. `usePreview()` lee ese estado.
 - Tras cambiar un schema, Strapi reinicia y hay que volver a publicar y revisar permisos Public.
+
+---
+
+## Entornos y despliegue
+
+Tres servicios en Railway (proyecto `zesty-happiness`): `fmgm-server` (rama `main` del servidor), `fmgm-ui` (rama `main` del frontend, **producción**) y `fmgm-ui-rediseno` (rama `rediseno-ui`, instancia de **pruebas** que usa el mismo backend). Regla: nada va a producción sin aprobación, y **el servidor se despliega antes que el frontend**. Detalle en `despliegue.md`.
+
+---
+
+## Panel de administración en español
+
+Los content types y componentes tienen nombres (`displayName`) en español, y cada campo lleva etiqueta y descripción en español. Las etiquetas viven en `fmgm-server/src/admin-labels.ts` y se aplican al arrancar (`applyFieldLabels` en `src/index.ts`) solo si el campo conserva el nombre técnico por defecto, así que lo que alguien edite a mano en el admin no se pisa. Al crear un campo o componente nuevo, agregar su entrada ahí.
 
 ---
 

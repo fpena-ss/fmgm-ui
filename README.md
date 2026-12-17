@@ -1,73 +1,40 @@
-# React + TypeScript + Vite
+# fmgm-ui — Frontend FMGM
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio web de la Fundación MGM: **React 19 + TypeScript + Vite 8**, rutas con TanStack Router, datos con TanStack Query y estilos con Tailwind CSS 4. Todo el contenido viene de la API de Strapi (`fmgm-server`).
 
-Currently, two official plugins are available:
+## Comandos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
+cp .env.example .env     # VITE_API_URL=http://localhost:1337 (sin barra final)
+pnpm dev                 # http://localhost:5173
+pnpm build               # genera dist/
+pnpm preview             # sirve el build
+pnpm lint                # ESLint 10
+pnpm exec tsc -b         # revisión de tipos
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Requiere Node ≥ 22.12. Si pnpm se queja de la ubicación del store: `pnpm install --store-dir ./.pnpm-store`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Estructura
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── routes/        # Una ruta por archivo (/, /about-us, /tienda, /contact, /lineas/$slug, /p/$slug)
+├── features/      # Pantallas por dominio (header, footer, about-us, tienda…)
+├── shared/        # Componentes compartidos y DynamicZone (bloques de contenido)
+├── api/           # Servicios, queries y helpers (fetchJson, bodyPopulate)
+├── interfaces/    # Tipos de la API
+└── providers/     # Query, vista previa y tema (colores y fuentes desde Strapi)
+```
+
+Las páginas se arman con bloques desde el admin (`DynamicZone`): sección, banner, cifras, sliders, productos, mapa, formulario, documentos y **contenido con índice**.
+
+## Ramas y entornos
+
+- `main` → producción (`fmgm.up.railway.app`).
+- `rediseno-ui` → instancia de pruebas del rediseño (`fmgm-ui-rediseno`), mismo backend.
+
+## Documentación
+
+[Contexto técnico](./docs/contexto-tecnico.md) · [Inicio rápido](./docs/inicio-rapido.md) · [Arquitectura](./docs/arquitectura.md) · [Frontend](./docs/frontend.md) · [Dynamic Zones](./docs/dynamic-zones.md) · [Guía de desarrollo](./docs/guia-desarrollo.md) · [Despliegue](../fmgm-server/docs/despliegue.md)
