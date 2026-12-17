@@ -1,5 +1,6 @@
 import type { BlocksContent } from "@strapi/blocks-react-renderer";
 import type { Logo } from "./shared";
+import type { IndexedSection } from "./about-us";
 
 export type ImagePosition = 'Left' | 'Right' | 'Up' | 'Down';
 
@@ -187,7 +188,20 @@ export interface Cifras {
     estilo?: Estilo | null;
 }
 
-export type BodyComponent = Banner | Cifras | Section | SliderSection | MediaSlider | TextSliderSection | ListaProductos | GaleriaDocumentos | FormularioEmbebido | Mapa;
+export interface ContenidoIndexado {
+    __component: 'sections.contenido-indexado';
+    id: number;
+    titulo?: string | null;
+    tituloIndice?: string | null;
+    posicionIndice?: 'izquierda' | 'derecha' | 'arriba' | 'oculto' | null;
+    columnasImagenes?: 'una' | 'dos' | 'tres' | null;
+    separarSecciones?: boolean | null;
+    secciones?: IndexedSection[];
+    anchorId?: string;
+    estilo?: Estilo | null;
+}
+
+export type BodyComponent = ContenidoIndexado | Banner | Cifras | Section | SliderSection | MediaSlider | TextSliderSection | ListaProductos | GaleriaDocumentos | FormularioEmbebido | Mapa;
 
 export interface Home {
     data: {

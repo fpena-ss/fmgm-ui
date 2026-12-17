@@ -9,6 +9,7 @@ import { FormularioEmbebido } from "./FormularioEmbebido";
 import { Mapa } from "./Mapa";
 import { Banner } from "./Banner";
 import { Cifras } from "./Cifras";
+import { ContenidoIndexado } from "./ContenidoIndexado";
 import { EstiloWrapper } from "./EstiloWrapper";
 
 export const DynamicZone = ({ components }: { components: BodyComponent[] }) => {
@@ -34,6 +35,8 @@ export const DynamicZone = ({ components }: { components: BodyComponent[] }) => 
                 return <Banner key={component.id} banner={component} />;
             case 'sections.cifras':
                 return <Cifras key={component.id} component={component} />;
+            case 'sections.contenido-indexado':
+                return <ContenidoIndexado key={component.id} {...component} secciones={component.secciones ?? []} />;
             default:
                 return null;
         }

@@ -68,5 +68,16 @@ export const bodyPopulate = {
                 estilo: '*',
             },
         },
+        'sections.contenido-indexado': {
+            populate: {
+                secciones: {
+                    populate: {
+                        imagenes: { fields: ['url', 'name', 'alternativeText'] },
+                        videosEmbedded: '*',
+                    },
+                },
+                estilo: '*',
+            },
+        },
     },
 };
