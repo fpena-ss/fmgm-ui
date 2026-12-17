@@ -1,0 +1,8 @@
+---
+description: Contexto y reglas generales del proyecto FMGM
+alwaysApply: true
+---
+
+Lee `AGENTS.md` en la raíz de este repositorio: describe la estructura, los comandos, las convenciones y las reglas que no se rompen (nada a producción sin aprobación, servidor antes que frontend, no guardar secretos, no renombrar nombres técnicos de la API).
+
+Documentación: carpeta `docs/` (y `../fmgm-server/docs/despliegue.md` para despliegue). Responde y documenta en español.
