@@ -22,7 +22,6 @@
   --color-fmgm-background: var(--color-fmgm-background);
   --color-fmgm-cream: var(--color-fmgm-cream);
   --font-sans: 'Poppins', system-ui, sans-serif;
-  --font-serif: 'Fraunces', Georgia, serif;
 }
 
 .prose {
@@ -150,10 +149,8 @@ body {
 }
 
 /* ---- Rediseño: cálido (A) + impacto (B) ---- */
-/* Titulares en serif. :where() deja la especificidad en la del selector simple, así la
-   tipografía de títulos subida en Strapi (ThemeProvider) sigue ganando. */
+/* Titulares con la misma tipografía que producción (Poppins, o la de títulos subida en Strapi). */
 :where(main, header, footer) :is(h1, h2, h3) {
-  font-family: var(--font-serif);
   letter-spacing: -0.01em;
 }
 :where(main) h2 {

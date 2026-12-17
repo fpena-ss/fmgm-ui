@@ -73,7 +73,7 @@ export const Footer = () => {
                     {footer.contactInfo && (
                         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-8 border-b border-white/15">
                             <div className="min-w-0">
-                                <p className="font-serif text-xl font-semibold text-fmgm-lime mb-3">{footer.contactInfo.title}</p>
+                                <p className="text-xl font-semibold text-fmgm-lime mb-3">{footer.contactInfo.title}</p>
                                 <a
                                     href={`mailto:${footer.contactInfo.email}`}
                                     className="group inline-flex items-center gap-3 rounded-full bg-white/10 hover:bg-white/20 pl-5 pr-2 py-2 text-base text-white transition-colors"
@@ -106,7 +106,7 @@ export const Footer = () => {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-10 py-10">
                         {footer.legalInfo && (
                             <div className="space-y-4">
-                                <h3 className="font-serif text-xl font-semibold text-fmgm-lime">{footer.legalInfo.title}</h3>
+                                <h3 className="text-xl font-semibold text-fmgm-lime">{footer.legalInfo.title}</h3>
                                 <ul className="space-y-2">
                                     {footer.legalInfo.links?.map((link: FooterLink) => (
                                         <li key={link.id}>
@@ -121,7 +121,7 @@ export const Footer = () => {
 
                         {footer.contactInfo?.phone && (
                             <div className="space-y-4">
-                                <h3 className="font-serif text-xl font-semibold text-fmgm-lime">Llámanos</h3>
+                                <h3 className="text-xl font-semibold text-fmgm-lime">Llámanos</h3>
                                 <a href={`tel:${footer.contactInfo.phone}`} className="inline-flex items-center gap-3 text-white hover:text-fmgm-lime transition-colors">
                                     <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
                                         <PhoneIcon className="w-5 h-5 text-fmgm-lime" />

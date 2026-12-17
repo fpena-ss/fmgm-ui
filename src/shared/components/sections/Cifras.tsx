@@ -47,7 +47,7 @@ export const Cifras = ({ component }: { component: CifrasType }) => {
                                     <MediaRenderer media={item.icono} className="w-14 h-14 object-contain mb-1" />
                                 )}
                                 <span
-                                    className="font-serif text-5xl md:text-7xl font-semibold leading-none text-fmgm-lime"
+                                    className="text-5xl md:text-7xl font-semibold leading-none text-fmgm-lime"
                                     style={colorNumero ? { color: colorNumero } : undefined}
                                 >
                                     {item.valor}
