@@ -201,7 +201,7 @@ export const Header = () => {
                         <img
                             src={`${import.meta.env.VITE_API_URL}${menu.logo.url}`}
                             alt={menu.title}
-                            className="w-12 h-12 md:w-14 md:h-14 object-contain"
+                            className="w-12 h-12 md:w-14 md:h-14 object-contain brightness-0 invert"
                         />
                         <h1 className="text-lg md:text-xl font-semibold text-white">{menu.title}</h1>
                     </div>
