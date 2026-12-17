@@ -195,13 +195,13 @@ export const Header = () => {
             style={{ textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}
         >
             <div className="pointer-events-auto max-w-7xl mx-auto rounded-[2rem] backdrop-blur-xl bg-fmgm-blue/70 border border-white/15 shadow-lg shadow-black/10">
-            <div className="flex justify-between items-center px-5 py-2">
+            <div className="flex justify-between items-center px-6 md:px-8 py-2.5">
                 <Link to="/" onClick={closeMenu}>
                     <div className="flex items-center gap-4">
                         <img
                             src={`${import.meta.env.VITE_API_URL}${menu.logo.url}`}
                             alt={menu.title}
-                            className="w-14 h-14 md:w-[4.5rem] md:h-[4.5rem] -my-2 object-contain brightness-0 invert"
+                            className="w-14 h-14 md:w-20 md:h-20 object-contain brightness-0 invert"
                         />
                         <h1 className="text-lg md:text-xl font-semibold text-white">{menu.title}</h1>
                     </div>
