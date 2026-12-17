@@ -151,6 +151,16 @@ export interface Banner {
     texto?: BlocksContent | null;
     altura?: 'auto' | 'baja' | 'media' | 'alta' | null;
     oscurecer?: 'ninguno' | 'suave' | 'medio' | 'fuerte' | null;
+    palabraDestacada?: string | null;
+    colorDestacado?: string | null;
+    tamanoTitulo?: 'normal' | 'grande' | 'muy_grande' | null;
+    alineacion?: 'izquierda' | 'centro' | 'derecha' | null;
+    posicionVertical?: 'arriba' | 'centro' | 'abajo' | null;
+    botonTexto?: string | null;
+    botonUrl?: string | null;
+    botonEstilo?: 'primario' | 'secundario' | null;
+    video?: Logo | null;
+    superponerMenu?: boolean | null;
     anchorId?: string;
     estilo?: Estilo | null;
 }

@@ -342,3 +342,12 @@ flowchart TD
 - **`sections.cifras`**: cuadrícula de cifras (valor + etiqueta + icono opcional) de 2, 3 o 4 columnas.
 - **`SmartLink`** (`src/shared/components/SmartLink.tsx`): usarlo para cualquier URL que venga del CMS; acepta externas, `mailto:`, anclas y rutas internas.
 - **`toEmbedUrl`** (`src/shared/utils/embed.ts`): convierte enlaces de YouTube/Vimeo (o el `<iframe>` completo) en URL embebible.
+
+## Banner tipo hero (portada)
+
+`sections.banner` también sirve de portada. Campos opcionales: `palabraDestacada` + `colorDestacado`
+(pinta una palabra del título), `tamanoTitulo`, `alineacion` (izquierda/centro/derecha),
+`posicionVertical` (arriba/centro/abajo), botón (`botonTexto`, `botonUrl`, `botonEstilo`),
+`video` (de fondo, con la imagen como póster y botón de pausa) y `superponerMenu`
+(el menú se vuelve transparente sobre el banner; solo funciona si es el primer bloque de una página
+sin título, p. ej. el Home).

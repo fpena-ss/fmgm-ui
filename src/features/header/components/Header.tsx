@@ -162,6 +162,31 @@ export const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const { data } = useHeaderQuery();
     const menu: Menu = data?.data;
+    const headerRef = useRef<HTMLElement>(null);
+    const [overHero, setOverHero] = useState(false);
+    const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+    // Publica el alto del menú (para que un banner pueda quedar debajo de él) y lo vuelve
+    // transparente mientras está sobre un banner con "superponer menú".
+    useEffect(() => {
+        const header = headerRef.current;
+        if (!header) return;
+        const update = () => {
+            document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
+            const hero = document.querySelector("[data-hero-menu]");
+            setOverHero(!!hero && hero.getBoundingClientRect().top <= 1 && hero.getBoundingClientRect().bottom > header.offsetHeight);
+        };
+        update();
+        const observer = new MutationObserver(update);
+        observer.observe(document.body, { childList: true, subtree: true });
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        return () => {
+            observer.disconnect();
+            window.removeEventListener("scroll", update);
+            window.removeEventListener("resize", update);
+        };
+    }, [pathname, menu]);
 
     if (!menu) return null;
 
@@ -169,7 +194,7 @@ export const Header = () => {
     const closeMenu = () => setIsMenuOpen(false);
 
     return (
-        <header className="w-full bg-fmgm-blue sticky top-0 z-50">
+        <header ref={headerRef} className={`w-full sticky top-0 z-50 transition-colors ${overHero && !isMenuOpen ? "bg-transparent" : "bg-fmgm-blue"}`}>
             <div className="flex justify-between items-center px-6 py-2">
                 <Link to="/" onClick={closeMenu}>
                     <div className="flex items-center gap-4">
