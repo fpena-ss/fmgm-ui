@@ -1,0 +1,11 @@
+---
+description: Bloques de contenido (Dynamic Zone) del frontend
+globs: src/shared/components/sections/**,src/interfaces/home.ts,src/api/helpers/bodyPopulate.ts
+alwaysApply: false
+---
+
+Un bloque `sections.*` viaja por cinco lugares: schema en `fmgm-server/src/components/sections`, el `Body` de cada content type, interfaz en `src/interfaces/home.ts` (unión `BodyComponent`), componente + `case` en `DynamicZone.tsx`, y populate en `src/api/helpers/bodyPopulate.ts`. Sigue la skill `agregar-bloque-contenido` (`.claude/skills/agregar-bloque-contenido/SKILL.md`).
+
+- Medios: `MediaRenderer`; URLs de Strapi son relativas (prefijar `VITE_API_URL`).
+- Enlaces del CMS: `SmartLink`.
+- Nodo raíz con `id={anchorId}` y `scroll-mt-36`.

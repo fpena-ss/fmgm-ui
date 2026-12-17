@@ -1,0 +1,11 @@
+---
+description: Convenciones de React/TypeScript del frontend
+globs: src/**/*.ts,src/**/*.tsx
+alwaysApply: false
+---
+
+- Servicios nuevos pasan por `fetchJson` + `buildApiUrl`; queries con `queryFn: getX`.
+- No copies props o resultados de consultas a `useState` con `useEffect`: calcula el valor derivado (el lint lo rechaza).
+- Los features no se importan entre sí; lo compartido va en `src/shared`.
+- `<img loading="lazy">`; botones de solo icono con `aria-label`.
+- Antes de commitear: `pnpm lint && pnpm exec tsc -b && pnpm build`.
