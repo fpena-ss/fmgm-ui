@@ -309,18 +309,26 @@ Los botones con solo íconos o caracteres deben tener `aria-label`:
 
 ## Entorno de producción
 
-Para desplegar en producción:
+Producción y pruebas corren en Railway; el procedimiento completo (orden de despliegue, ramas, variables y actualizaciones) está en [Despliegue y actualizaciones](../../fmgm-server/docs/despliegue.md). Resumen:
 
 ### Backend
 
-1. Configurar las variables de entorno de producción (especialmente `DATABASE_CLIENT=postgres` y las credenciales de PostgreSQL).
-2. Ejecutar `pnpm build` para compilar el admin.
-3. Ejecutar `pnpm start` para iniciar el servidor en modo producción.
+1. Variables de entorno de producción (`DATABASE_CLIENT=postgres`, `DATABASE_URL`, claves y sales) y un volumen para `public/uploads`.
+2. Node 22 (`.node-version`).
+3. `npm run build` compila el admin y `npm run start` inicia el servidor.
 
 ### Frontend
 
-1. Configurar `VITE_API_URL` con la URL de producción del servidor Strapi.
-2. Ejecutar `pnpm build` — genera el directorio `dist/`.
-3. Servir el directorio `dist/` con cualquier servidor estático (Nginx, Vercel, Netlify, etc.).
+1. `VITE_API_URL` con la URL pública del servidor Strapi (sin barra final).
+2. Node 22 (`.node-version`). `pnpm install && pnpm build` genera `dist/`.
+3. Servir `dist/` como sitio estático.
 
-> Asegurarse de que el servidor estático esté configurado para redirigir todas las rutas a `index.html` (necesario para el routing client-side de la SPA).
+> El servidor estático debe redirigir todas las rutas a `index.html` (routing del lado del cliente).
+
+## Antes de subir cambios
+
+```bash
+pnpm lint          # ESLint 10
+pnpm exec tsc -b   # tipos
+pnpm build         # compilación de Vite 8
+```

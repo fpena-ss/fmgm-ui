@@ -28,7 +28,7 @@ graph TD
 | Capa | Tecnología | Responsabilidad |
 |------|------------|-----------------|
 | **CMS / API** | Strapi 5 | Gestión de contenido, API REST automática, autenticación, medios |
-| **Frontend** | React 19 + Vite | Renderizado de UI, routing client-side, consumo de la API |
+| **Frontend** | React 19 + Vite 8 | Renderizado de UI, routing client-side, consumo de la API |
 | **Base de datos** | SQLite / PostgreSQL | Persistencia de contenido gestionado por Strapi |
 | **Medios** | Strapi Upload | Almacenamiento de imágenes, videos y documentos |
 

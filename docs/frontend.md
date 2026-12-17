@@ -199,7 +199,7 @@ QueryClientProvider (TanStack Query)
 
 ### `ThemeProvider`
 
-Carga el content type `theme` y aplica los colores como variables CSS en el `<html>`. Los colores se consumen en Tailwind vía variables CSS.
+Carga el content type `theme` y aplica los colores como variables CSS en el `<html>`. Los colores se consumen en Tailwind vía variables CSS. También carga las fuentes de títulos y textos subidas en Strapi (`@font-face`); sin ellas se usa Poppins.
 
 ### `PreviewProvider`
 

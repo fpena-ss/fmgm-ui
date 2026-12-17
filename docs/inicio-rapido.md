@@ -8,8 +8,9 @@ Esta guía explica cómo poner en marcha el proyecto FMGM completo en un entorno
 
 | Herramienta | Versión mínima | Verificar |
 |-------------|----------------|-----------|
-| Node.js | 20.x – 24.x | `node -v` |
-| pnpm | cualquier versión reciente | `pnpm -v` |
+| Node.js | 22.19 o superior (backend) · 22.12 o superior (frontend); se recomienda 22 LTS | `node -v` |
+| npm | el que trae Node (backend) | `npm -v` |
+| pnpm | 10 o superior (frontend) | `pnpm -v` |
 | Git | cualquier versión | `git --version` |
 
 > No se requiere ninguna base de datos adicional para desarrollo: Strapi usa SQLite por defecto.
@@ -31,7 +32,7 @@ cd FMGM
 
 ```bash
 cd fmgm-server
-pnpm install
+npm install
 ```
 
 ### 2.2 Crear el archivo `.env`
@@ -60,7 +61,7 @@ ENCRYPTION_KEY=clavecifrado
 ### 2.3 Iniciar el servidor en modo desarrollo
 
 ```bash
-pnpm dev
+npm run dev
 ```
 
 Strapi estará disponible en:
@@ -149,7 +150,7 @@ Para que el frontend muestre algo, es necesario crear contenido en Strapi:
 
 ```bash
 # Terminal 1 — Backend
-cd fmgm-server && pnpm dev
+cd fmgm-server && npm run dev
 
 # Terminal 2 — Frontend
 cd fmgm-ui && pnpm dev
@@ -167,9 +168,10 @@ Ambos servidores soportan **hot reload**: los cambios en Strapi (excepto esquema
 
 | Comando | Descripción |
 |---------|-------------|
-| `pnpm dev` | Inicia en modo desarrollo con hot reload |
-| `pnpm build` | Compila para producción |
-| `pnpm start` | Inicia el servidor compilado (producción) |
+| `npm run dev` | Inicia en modo desarrollo con hot reload |
+| `npm run build` | Compila el panel de administración |
+| `npm run start` | Inicia el servidor (producción) |
+| `npm run upgrade:dry` | Simula la actualización de Strapi sin tocar archivos |
 
 ### `fmgm-ui`
 
@@ -179,10 +181,19 @@ Ambos servidores soportan **hot reload**: los cambios en Strapi (excepto esquema
 | `pnpm build` | Compila para producción (`dist/`) |
 | `pnpm preview` | Sirve el build de producción localmente |
 | `pnpm lint` | Ejecuta ESLint |
+| `pnpm exec tsc -b` | Revisa los tipos de TypeScript |
 
 ---
 
 ## Solución de problemas frecuentes
+
+### `pnpm install` dice que el store está en otra ubicación
+
+- Pasa la ruta del store del proyecto: `pnpm install --store-dir ./.pnpm-store` (está en `.gitignore`).
+
+### Strapi no arranca tras actualizar
+
+- Comprueba `node -v` (≥ 22.19) y reinstala con `rm -rf node_modules && npm install`; los módulos nativos (`better-sqlite3`, `sharp`) dependen de la versión de Node.
 
 ### El frontend muestra "Error" o pantalla en blanco
 
