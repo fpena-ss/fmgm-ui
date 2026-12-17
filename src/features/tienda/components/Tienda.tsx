@@ -1,3 +1,4 @@
+import { PageHero } from "@shared/components/PageHero";
 import { useState, useEffect } from "react";
 import { BlocksRenderer, type BlocksContent } from "@strapi/blocks-react-renderer";
 import { useTiendaConfigQuery, useProductosQuery } from "@api/queries/tienda.query";
@@ -36,11 +37,7 @@ export const Tienda = () => {
 
     return (
         <div className="w-full">
-            <div className="bg-fmgm-blue py-16 px-6 text-center">
-                <h1 className="text-4xl md:text-5xl font-bold text-fmgm-lime">
-                    {config?.titulo ?? 'Tienda MGM'}
-                </h1>
-            </div>
+            <PageHero title={config?.titulo ?? 'Tienda MGM'} />
 
             {config?.descripcion && (
                 <div className="max-w-7xl mx-auto px-6 py-8 border-b border-fmgm-green/10">
@@ -65,8 +62,8 @@ export const Tienda = () => {
                     <>
                         {destacados.length > 0 && (
                             <section className="mb-12">
-                                <h2 className="text-2xl font-bold text-fmgm-blue mb-6 flex items-center gap-2">
-                                    <span>⭐</span> Productos Destacados
+                                <h2 className="sec-title text-3xl md:text-4xl font-semibold text-fmgm-blue mb-6">
+                                    Productos destacados
                                 </h2>
                                 <div className={containerClass}>
                                     {destacados.map((producto) => (
@@ -85,7 +82,7 @@ export const Tienda = () => {
                         {resto.length > 0 && (
                             <section>
                                 {destacados.length > 0 && (
-                                    <h2 className="text-2xl font-bold text-fmgm-blue mb-6">
+                                    <h2 className="sec-title text-3xl md:text-4xl font-semibold text-fmgm-blue mb-6">
                                         Todos los productos
                                     </h2>
                                 )}
@@ -111,7 +108,7 @@ export const Tienda = () => {
                                 href={`https://wa.me/${whatsappNumero.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(whatsappMensaje)}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold py-3 px-8 rounded-xl transition-colors"
+                                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-colors"
                             >
                                 <WhatsAppIcon className="w-5 h-5 fill-current" />
                                 Contáctanos por WhatsApp

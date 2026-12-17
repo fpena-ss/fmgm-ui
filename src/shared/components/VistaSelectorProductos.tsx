@@ -36,14 +36,14 @@ const opciones: { value: VistaProductos; label: string; icon: React.ReactNode }[
 ];
 
 export const VistaSelectorProductos = ({ vista, onChange }: Props) => (
-    <div className="flex items-center gap-1 bg-fmgm-blue/5 rounded-lg p-1">
+    <div className="flex items-center gap-1 bg-white rounded-full p-1 shadow-sm border border-fmgm-blue/10">
         {opciones.map((op) => (
             <button
                 key={op.value}
                 onClick={() => onChange(op.value)}
                 title={op.label}
                 aria-label={op.label}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-all ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium transition-all ${
                     vista === op.value
                         ? 'bg-white text-fmgm-blue shadow-sm'
                         : 'text-fmgm-blue/50 hover:text-fmgm-blue'

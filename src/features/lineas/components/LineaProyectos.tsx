@@ -1,3 +1,4 @@
+import { PageHero } from "@shared/components/PageHero";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { BlocksRenderer, type BlocksContent } from "@strapi/blocks-react-renderer";
@@ -25,28 +26,27 @@ export const LineaProyectos = ({ slug }: Props) => {
 
     return (
         <div className="w-full">
-            <div className="bg-fmgm-blue py-16 px-6">
-                <div className="max-w-7xl mx-auto">
-                    <Link
-                        to="/"
-                        className="inline-flex items-center gap-2 text-fmgm-green hover:text-fmgm-lime transition-colors mb-6 text-sm"
-                    >
-                        <ArrowLeftIcon className="w-4 h-4" />
-                        Volver al inicio
-                    </Link>
-                    <h1 className="text-4xl md:text-5xl font-bold text-fmgm-lime">
-                        {linea?.nombre ?? slug}
-                    </h1>
-                    {linea?.imagen && (
+            <PageHero
+                title={linea?.nombre ?? slug}
+                footer={
+                    linea?.imagen && (
                         <img
                             src={`${import.meta.env.VITE_API_URL}${linea.imagen.url}`}
                             alt={linea.nombre}
-                            className="mt-6 rounded-2xl object-cover w-full max-h-64 border border-fmgm-green/30"
+                            className="rounded-[2rem] object-cover w-full max-h-64"
                             loading="lazy"
                         />
-                    )}
-                </div>
-            </div>
+                    )
+                }
+            >
+                <Link
+                    to="/"
+                    className="inline-flex items-center gap-2 text-white/70 hover:text-fmgm-lime transition-colors mb-6 text-sm"
+                >
+                    <ArrowLeftIcon className="w-4 h-4" />
+                    Volver al inicio
+                </Link>
+            </PageHero>
 
             {linea?.descripcion && (
                 <div className="max-w-7xl mx-auto px-6 py-8 border-b border-fmgm-green/10">

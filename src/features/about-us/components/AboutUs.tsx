@@ -1,3 +1,4 @@
+import { PageHero } from "@shared/components/PageHero";
 import { useEffect, useRef, useState } from "react";
 import { BlocksRenderer, type BlocksContent } from "@strapi/blocks-react-renderer";
 import { useAboutUsQuery } from "@api/queries/about-us.query";
@@ -106,11 +107,7 @@ export const AboutUs = () => {
 
     return (
         <div className="w-full">
-            <div className="bg-fmgm-blue py-16 px-6 text-center">
-                <h1 className="text-4xl md:text-5xl font-bold text-fmgm-lime">
-                    {aboutUs.titulo}
-                </h1>
-            </div>
+            <PageHero title={aboutUs.titulo} />
 
             <div className="max-w-7xl mx-auto px-6 py-12">
                 {secciones.length > 0 ? (
