@@ -203,12 +203,12 @@ export const Header = () => {
                             alt={menu.title}
                             className="w-14 h-14 md:w-20 md:h-20 object-contain brightness-0 invert"
                         />
-                        <h1 className="text-lg md:text-xl font-semibold text-white whitespace-nowrap">{menu.title}</h1>
+                        <h1 className="hidden 2xl:block text-lg md:text-xl font-semibold text-white whitespace-nowrap">{menu.title}</h1>
                     </div>
                 </Link>
 
-                <nav className="hidden 2xl:flex justify-end gap-4">
-                    <ul className="flex gap-4 items-center">
+                <nav className="hidden xl:flex justify-end gap-4">
+                    <ul className="flex gap-1 2xl:gap-4 items-center">
                         {menu.links.map((link: MenuLink) => (
                             <NavLink key={link.id} link={link} duplicado={esDuplicado(menu.links, link)} onClose={closeMenu} />
                         ))}
@@ -216,7 +216,7 @@ export const Header = () => {
                 </nav>
 
                 <button
-                    className="2xl:hidden p-2 text-white"
+                    className="xl:hidden p-2 text-white"
                     onClick={toggleMenu}
                     aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
                 >
@@ -229,7 +229,7 @@ export const Header = () => {
             </div>
 
             {isMenuOpen && (
-                <nav className="2xl:hidden border-t border-white/15 px-6 py-4">
+                <nav className="xl:hidden border-t border-white/15 px-6 py-4">
                     <ul className="flex flex-col gap-4 items-center">
                         {menu.links.map((link: MenuLink) => (
                             <NavLink key={link.id} link={link} mobile duplicado={esDuplicado(menu.links, link)} onClose={closeMenu} />
