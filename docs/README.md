@@ -4,6 +4,7 @@ Documentación técnica del frontend React del proyecto FMGM.
 
 | Documento | Descripción |
 |-----------|-------------|
+| [Contexto técnico](./contexto-tecnico.md) | Briefing del sistema completo (frontend y backend) |
 | [Inicio rápido](./inicio-rapido.md) | Cómo correr ambos proyectos en local desde cero |
 | [Arquitectura](./arquitectura.md) | Diagrama del sistema, flujo de datos y decisiones técnicas |
 | [Frontend](./frontend.md) | Rutas, features, providers, hooks, alias y capa de datos |
