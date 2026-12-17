@@ -33,8 +33,8 @@ const NavLink = ({
     }, [dropdownOpen]);
 
     const baseClass = mobile
-        ? "block text-fmgm-blue hover:text-fmgm-green transition-colors py-2 text-lg text-center w-full rounded-full"
-        : "text-fmgm-blue/85 hover:text-fmgm-green hover:bg-fmgm-green/10 transition-colors text-sm font-medium px-3.5 py-2 rounded-full";
+        ? "block text-white hover:text-fmgm-lime transition-colors py-2 text-lg text-center w-full rounded-full"
+        : "text-white/90 hover:text-fmgm-lime hover:bg-white/10 transition-colors text-sm font-medium px-3.5 py-2 rounded-full";
 
     const handleAnchorClick = () => {
         onClose();
@@ -170,29 +170,16 @@ export const Header = () => {
     const { data } = useHeaderQuery();
     const menu: Menu = data?.data;
     const headerRef = useRef<HTMLElement>(null);
-    const [overHero, setOverHero] = useState(false);
     const pathname = useRouterState({ select: (s) => s.location.pathname });
 
-    // Publica el alto del menú (para que un banner pueda quedar debajo de él) y lo vuelve
-    // transparente mientras está sobre un banner con "superponer menú".
+    // Publica el alto del menú para que un banner con "superponer menú" pueda quedar debajo de él.
     useEffect(() => {
         const header = headerRef.current;
         if (!header) return;
-        const update = () => {
-            document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
-            const hero = document.querySelector("[data-hero-menu]");
-            setOverHero(!!hero && hero.getBoundingClientRect().top <= 1 && hero.getBoundingClientRect().bottom > header.offsetHeight);
-        };
+        const update = () => document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
         update();
-        const observer = new MutationObserver(update);
-        observer.observe(document.body, { childList: true, subtree: true });
-        window.addEventListener("scroll", update, { passive: true });
         window.addEventListener("resize", update);
-        return () => {
-            observer.disconnect();
-            window.removeEventListener("scroll", update);
-            window.removeEventListener("resize", update);
-        };
+        return () => window.removeEventListener("resize", update);
     }, [pathname, menu]);
 
     if (!menu) return null;
@@ -203,17 +190,11 @@ export const Header = () => {
     return (
         <header
             ref={headerRef}
-            className={`w-full sticky top-0 z-50 px-3 md:px-6 pt-3 pointer-events-none ${
-                overHero && !isMenuOpen ? "hero-menu" : ""
-            }`}
-            // Sobre una foto: sombra en el texto para que se lea con cualquier imagen.
-            style={overHero && !isMenuOpen ? { textShadow: "0 1px 6px rgba(0,0,0,0.85)" } : undefined}
+            // Siempre translúcido con texto claro (clase hero-menu): se lee igual sobre una foto o sobre el fondo crema.
+            className="hero-menu w-full sticky top-0 z-50 px-3 md:px-6 pt-3 pointer-events-none"
+            style={{ textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}
         >
-            <div className={`pointer-events-auto max-w-7xl mx-auto rounded-[2rem] backdrop-blur-xl transition-colors ${
-                overHero && !isMenuOpen
-                    ? "bg-black/30 border border-white/15"
-                    : "bg-fmgm-cream/90 border border-fmgm-blue/10 shadow-lg shadow-fmgm-blue/10"
-            }`}>
+            <div className="pointer-events-auto max-w-7xl mx-auto rounded-[2rem] backdrop-blur-xl bg-fmgm-blue/70 border border-white/15 shadow-lg shadow-black/10">
             <div className="flex justify-between items-center px-5 py-2">
                 <Link to="/" onClick={closeMenu}>
                     <div className="flex items-center gap-4">
@@ -222,7 +203,7 @@ export const Header = () => {
                             alt={menu.title}
                             className="w-12 h-12 md:w-14 md:h-14 object-contain"
                         />
-                        <h1 className={`text-lg md:text-xl font-semibold ${overHero && !isMenuOpen ? "text-white" : "text-fmgm-blue"}`}>{menu.title}</h1>
+                        <h1 className="text-lg md:text-xl font-semibold text-white">{menu.title}</h1>
                     </div>
                 </Link>
 
@@ -235,7 +216,7 @@ export const Header = () => {
                 </nav>
 
                 <button
-                    className={`md:hidden p-2 ${overHero && !isMenuOpen ? "text-white" : "text-fmgm-blue"}`}
+                    className="md:hidden p-2 text-white"
                     onClick={toggleMenu}
                     aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
                 >
@@ -248,7 +229,7 @@ export const Header = () => {
             </div>
 
             {isMenuOpen && (
-                <nav className="md:hidden border-t border-fmgm-blue/10 px-6 py-4">
+                <nav className="md:hidden border-t border-white/15 px-6 py-4">
                     <ul className="flex flex-col gap-4 items-center">
                         {menu.links.map((link: MenuLink) => (
                             <NavLink key={link.id} link={link} mobile duplicado={esDuplicado(menu.links, link)} onClose={closeMenu} />
