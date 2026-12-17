@@ -29,29 +29,31 @@ export const Cifras = ({ component }: { component: CifrasType }) => {
                     <h2 className="text-3xl md:text-4xl font-semibold text-white px-6">{component.titulo}</h2>
                 </div>
             )}
-            {/* Banda de impacto: azul oscuro a todo el ancho, números grandes en lima */}
-            <div className="cifras-impacto w-screen ml-[calc(50%-50vw)] bg-fmgm-blue rounded-[2.5rem] md:rounded-[4rem] overflow-hidden relative">
-                <div className="max-w-7xl mx-auto px-6 py-14 md:py-20">
+            {/* Panel de impacto: azul oscuro redondeado dentro del contenedor, números grandes en lima */}
+            <div className="cifras-impacto relative overflow-hidden rounded-[2.5rem] md:rounded-[3.5rem] bg-fmgm-blue">
+                <span aria-hidden="true" className="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-fmgm-green/30" />
+                <span aria-hidden="true" className="absolute -left-10 -bottom-20 w-48 h-48 rounded-full bg-fmgm-lime/15" />
+                <div className="relative px-6 md:px-14 py-12 md:py-16">
                     {component.titulo && !franja && (
                         <h2 className="sec-title sec-title-claro text-3xl md:text-5xl font-semibold text-white mb-10 text-center">{component.titulo}</h2>
                     )}
-                    <div className={`grid gap-5 ${COLUMNAS[component.columnas ?? "tres"]}`}>
+                    <div className={`grid gap-4 md:gap-6 ${COLUMNAS[component.columnas ?? "tres"]}`}>
                         {items.map((item) => (
                             <div
                                 key={item.id}
-                                className="flex flex-col items-center text-center gap-2 rounded-3xl border border-fmgm-green/70 px-6 py-8 transition-colors hover:border-fmgm-lime hover:bg-white/5"
+                                className="flex flex-col items-center text-center gap-3 rounded-3xl bg-white/5 border border-white/15 px-6 py-9 transition-colors hover:bg-white/10 hover:border-fmgm-lime/60"
                             >
                                 {item.icono?.url && (
                                     <MediaRenderer media={item.icono} className="w-14 h-14 object-contain mb-1" />
                                 )}
                                 <span
-                                    className="font-serif text-5xl md:text-6xl font-semibold text-fmgm-lime"
+                                    className="font-serif text-5xl md:text-7xl font-semibold leading-none text-fmgm-lime"
                                     style={colorNumero ? { color: colorNumero } : undefined}
                                 >
                                     {item.valor}
                                 </span>
                                 {item.etiqueta && (
-                                    <span className="cifra-etiqueta text-sm md:text-base text-white/75 leading-relaxed max-w-xs">
+                                    <span className="cifra-etiqueta text-sm md:text-base text-white/80 leading-relaxed max-w-xs">
                                         {item.etiqueta}
                                     </span>
                                 )}
