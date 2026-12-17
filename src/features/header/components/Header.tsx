@@ -198,14 +198,11 @@ export const Header = () => {
             <div className="flex justify-between items-center px-5 py-2">
                 <Link to="/" onClick={closeMenu}>
                     <div className="flex items-center gap-4">
-                        {/* Insignia blanca: el logo es verde y se perdía sobre el azul translúcido */}
-                        <span className="shrink-0 flex items-center justify-center w-14 h-14 md:w-16 md:h-16 -my-1 rounded-full bg-white shadow-md shadow-black/20 ring-2 ring-fmgm-lime/60">
-                            <img
-                                src={`${import.meta.env.VITE_API_URL}${menu.logo.url}`}
-                                alt={menu.title}
-                                className="w-10 h-10 md:w-12 md:h-12 object-contain"
-                            />
-                        </span>
+                        <img
+                            src={`${import.meta.env.VITE_API_URL}${menu.logo.url}`}
+                            alt={menu.title}
+                            className="w-12 h-12 md:w-14 md:h-14 object-contain"
+                        />
                         <h1 className="text-lg md:text-xl font-semibold text-white">{menu.title}</h1>
                     </div>
                 </Link>
