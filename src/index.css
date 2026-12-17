@@ -127,3 +127,9 @@ body {
   --tw-prose-bullets: #ffffff;
   --tw-prose-counters: #ffffff;
 }
+
+/* Menú sobre un banner con foto: enlaces blancos (el activo sigue en lima) para que se lean con cualquier imagen */
+.hero-menu nav a:not([class*="text-fmgm-lime!"]),
+.hero-menu nav button {
+  color: #ffffff !important;
+}

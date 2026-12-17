@@ -194,7 +194,14 @@ export const Header = () => {
     const closeMenu = () => setIsMenuOpen(false);
 
     return (
-        <header ref={headerRef} className={`w-full sticky top-0 z-50 transition-colors ${overHero && !isMenuOpen ? "bg-transparent" : "bg-fmgm-blue"}`}>
+        <header
+            ref={headerRef}
+            className={`w-full sticky top-0 z-50 transition-colors ${
+                overHero && !isMenuOpen ? "hero-menu bg-linear-to-b from-black/75 via-black/45 to-transparent" : "bg-fmgm-blue"
+            }`}
+            // Sobre una foto: sombra en el texto para que se lea con cualquier imagen.
+            style={overHero && !isMenuOpen ? { textShadow: "0 1px 6px rgba(0,0,0,0.85)" } : undefined}
+        >
             <div className="flex justify-between items-center px-6 py-2">
                 <Link to="/" onClick={closeMenu}>
                     <div className="flex items-center gap-4">
