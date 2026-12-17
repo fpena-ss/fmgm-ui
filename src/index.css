@@ -57,7 +57,7 @@ body {
   margin-left: calc(50% - 50vw);
 }
 
-/* Curva superior hacia adentro: el borde de la banda se hunde en el centro y sube
+/* Curva superior hacia adentro: el borde de la banda se hunde cerca del centro y sube
    hacia los lados (la elipse transparente "muerde" la banda desde arriba). */
 .estilo-curva {
   margin-top: 0;
@@ -70,7 +70,11 @@ body {
   top: -3rem;
   height: 3rem;
   pointer-events: none;
-  background: radial-gradient(ellipse 50% 100% at 50% 0%, transparent 99.5%, var(--estilo-bg) 100%);
+  /* Dos mitades de elipse: el punto más bajo queda al 58% del ancho (leve desvío a la derecha,
+     como en la referencia). Para moverlo, cambiar 58% y 42%. */
+  background:
+    radial-gradient(ellipse 100% 100% at 100% 0%, transparent 99.5%, var(--estilo-bg) 100%) 0 0 / 58% 100% no-repeat,
+    radial-gradient(ellipse 100% 100% at 0% 0%, transparent 99.5%, var(--estilo-bg) 100%) 100% 0 / 42% 100% no-repeat;
 }
 
 .estilo-pt > :first-child,
