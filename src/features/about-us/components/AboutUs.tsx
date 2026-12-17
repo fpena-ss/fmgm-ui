@@ -12,9 +12,9 @@ const VideoEmbedCard = ({ video }: { video: VideoEmbed }) => {
     const embedSrc = toEmbedUrl(video.embedUrl);
 
     return (
-        <div className="rounded-xl overflow-hidden border border-fmgm-green/30 shadow-md">
+        <div className="rounded-3xl overflow-hidden bg-black shadow-xl">
             {video.titulo && (
-                <p className="text-sm font-medium text-fmgm-green px-4 py-2 bg-fmgm-blue/10">
+                <p className="text-sm font-medium text-fmgm-green px-5 py-3 bg-white">
                     {video.titulo}
                 </p>
             )}
@@ -55,7 +55,7 @@ const SectionContent = ({ section }: { section: IndexedSection }) => (
                         src={`${import.meta.env.VITE_API_URL}${img.url}`}
                         alt={img.alt ?? section.titulo}
                         loading="lazy"
-                        className="rounded-xl object-cover w-full aspect-video border border-fmgm-green/30 shadow-sm"
+                        className="rounded-3xl object-cover w-full aspect-video shadow-md"
                     />
                 ))}
             </div>

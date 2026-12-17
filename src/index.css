@@ -202,3 +202,16 @@ main > * { animation: fmgm-rise 0.5s ease-out both; }
 }
 .sec-title.text-center::before,
 .estilo-align-centro .sec-title::before { margin-left: auto; margin-right: auto; transform: translateX(-1.55rem); }
+
+/* Videos: caja 16:9 completa con esquinas parejas, para que los controles no queden cortados
+   por las formas asimétricas de las imágenes ni por un ancho máximo pequeño */
+.media-video {
+  display: block;
+  width: 100%;
+  max-width: 100% !important;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 18px 40px -18px rgba(0, 36, 50, 0.45) !important;
+}

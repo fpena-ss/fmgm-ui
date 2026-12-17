@@ -14,7 +14,7 @@ export const MediaRenderer = ({ media, className, alt }: Props) => {
         return (
             <video
                 src={src}
-                className={className}
+                className={`${className ?? ''} media-video`}
                 controls
                 playsInline
                 title={alt ?? media.alt ?? ''}
