@@ -194,7 +194,7 @@ export const Header = () => {
             className="hero-menu w-full sticky top-0 z-50 px-3 md:px-6 pt-3 pointer-events-none"
             style={{ textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}
         >
-            <div className="pointer-events-auto max-w-7xl mx-auto rounded-[2rem] backdrop-blur-xl bg-fmgm-blue/70 border border-white/15 shadow-lg shadow-black/10">
+            <div className="pointer-events-auto max-w-[96rem] mx-auto rounded-[2rem] backdrop-blur-xl bg-fmgm-blue/70 border border-white/15 shadow-lg shadow-black/10">
             <div className="flex justify-between items-center px-6 md:px-8 py-2.5">
                 <Link to="/" onClick={closeMenu}>
                     <div className="flex items-center gap-4">
@@ -207,8 +207,8 @@ export const Header = () => {
                     </div>
                 </Link>
 
-                <nav className="hidden xl:flex justify-end gap-4">
-                    <ul className="flex gap-4 2xl:gap-6 items-center">
+                <nav className="hidden 2xl:flex justify-end gap-4">
+                    <ul className="flex gap-4 items-center">
                         {menu.links.map((link: MenuLink) => (
                             <NavLink key={link.id} link={link} duplicado={esDuplicado(menu.links, link)} onClose={closeMenu} />
                         ))}
@@ -216,7 +216,7 @@ export const Header = () => {
                 </nav>
 
                 <button
-                    className="xl:hidden p-2 text-white"
+                    className="2xl:hidden p-2 text-white"
                     onClick={toggleMenu}
                     aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
                 >
@@ -229,7 +229,7 @@ export const Header = () => {
             </div>
 
             {isMenuOpen && (
-                <nav className="xl:hidden border-t border-white/15 px-6 py-4">
+                <nav className="2xl:hidden border-t border-white/15 px-6 py-4">
                     <ul className="flex flex-col gap-4 items-center">
                         {menu.links.map((link: MenuLink) => (
                             <NavLink key={link.id} link={link} mobile duplicado={esDuplicado(menu.links, link)} onClose={closeMenu} />
