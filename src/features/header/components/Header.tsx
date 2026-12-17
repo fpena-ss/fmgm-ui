@@ -34,7 +34,7 @@ const NavLink = ({
 
     const baseClass = mobile
         ? "block text-white hover:text-fmgm-lime transition-colors py-2 text-lg text-center w-full rounded-full"
-        : "text-white/90 hover:text-fmgm-lime hover:bg-white/10 transition-colors text-sm font-medium px-3.5 py-2 rounded-full";
+        : "text-white/90 hover:text-fmgm-lime hover:bg-white/10 transition-colors text-sm font-medium px-3.5 py-2 rounded-full whitespace-nowrap";
 
     const handleAnchorClick = () => {
         onClose();
@@ -203,12 +203,12 @@ export const Header = () => {
                             alt={menu.title}
                             className="w-14 h-14 md:w-20 md:h-20 object-contain brightness-0 invert"
                         />
-                        <h1 className="text-lg md:text-xl font-semibold text-white">{menu.title}</h1>
+                        <h1 className="text-lg md:text-xl font-semibold text-white whitespace-nowrap">{menu.title}</h1>
                     </div>
                 </Link>
 
-                <nav className="hidden md:flex justify-end gap-4">
-                    <ul className="flex gap-6 items-center">
+                <nav className="hidden xl:flex justify-end gap-4">
+                    <ul className="flex gap-4 2xl:gap-6 items-center">
                         {menu.links.map((link: MenuLink) => (
                             <NavLink key={link.id} link={link} duplicado={esDuplicado(menu.links, link)} onClose={closeMenu} />
                         ))}
@@ -216,7 +216,7 @@ export const Header = () => {
                 </nav>
 
                 <button
-                    className="md:hidden p-2 text-white"
+                    className="xl:hidden p-2 text-white"
                     onClick={toggleMenu}
                     aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
                 >
@@ -229,7 +229,7 @@ export const Header = () => {
             </div>
 
             {isMenuOpen && (
-                <nav className="md:hidden border-t border-white/15 px-6 py-4">
+                <nav className="xl:hidden border-t border-white/15 px-6 py-4">
                     <ul className="flex flex-col gap-4 items-center">
                         {menu.links.map((link: MenuLink) => (
                             <NavLink key={link.id} link={link} mobile duplicado={esDuplicado(menu.links, link)} onClose={closeMenu} />
