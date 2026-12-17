@@ -71,16 +71,16 @@ export const Footer = () => {
                 <span aria-hidden="true" className="absolute right-10 top-0 w-40 h-20 rounded-b-full bg-fmgm-lime/90" />
                 <div className="relative max-w-7xl mx-auto px-6 md:px-12 pt-14 pb-8">
                     {footer.contactInfo && (
-                        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-12 border-b border-white/15">
+                        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-8 border-b border-white/15">
                             <div className="min-w-0">
-                                <p className="text-sm uppercase tracking-[0.2em] text-fmgm-lime mb-4">{footer.contactInfo.title}</p>
+                                <p className="font-serif text-xl font-semibold text-fmgm-lime mb-3">{footer.contactInfo.title}</p>
                                 <a
                                     href={`mailto:${footer.contactInfo.email}`}
-                                    className="group inline-flex items-center gap-4 font-serif text-3xl md:text-5xl font-semibold tracking-tight text-white hover:text-fmgm-lime transition-colors"
+                                    className="group inline-flex items-center gap-3 rounded-full bg-white/10 hover:bg-white/20 pl-5 pr-2 py-2 text-base text-white transition-colors"
                                 >
                                     <span className="break-all">{footer.contactInfo.email}</span>
-                                    <span className="shrink-0 w-12 h-12 md:w-16 md:h-16 rounded-full bg-fmgm-lime text-fmgm-blue flex items-center justify-center transition-transform group-hover:rotate-45">
-                                        <ArrowUpRightIcon className="w-6 h-6 md:w-7 md:h-7" />
+                                    <span className="shrink-0 w-8 h-8 rounded-full bg-fmgm-lime text-fmgm-blue flex items-center justify-center transition-transform group-hover:rotate-45">
+                                        <ArrowUpRightIcon className="w-4 h-4" />
                                     </span>
                                 </a>
                             </div>
