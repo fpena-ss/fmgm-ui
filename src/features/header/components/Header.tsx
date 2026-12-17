@@ -7,10 +7,13 @@ import type { Menu, MenuLink, DropdownItem } from "@interfaces/menu";
 const NavLink = ({
     link,
     mobile = false,
+    duplicado = false,
     onClose,
 }: {
     link: MenuLink;
     mobile?: boolean;
+    /** Otro enlace anterior apunta a la misma URL: este no se marca como activo. */
+    duplicado?: boolean;
     onClose: () => void;
 }) => {
     const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -150,13 +153,17 @@ const NavLink = ({
                     onClose();
                     navigate({ to: absoluteUrl as '/' });
                 }}
-                className={`${baseClass} ${location.pathname === absoluteUrl ? 'text-fmgm-lime! bg-fmgm-green font-semibold' : ''}`}
+                className={`${baseClass} ${!duplicado && location.pathname === absoluteUrl ? 'text-fmgm-lime! bg-fmgm-green font-semibold' : ''}`}
             >
                 {link.title}
             </a>
         </li>
     );
 };
+
+const esSimple = (l: MenuLink) => !l.navType || l.navType === 'internal';
+const esDuplicado = (links: MenuLink[], link: MenuLink) =>
+    esSimple(link) && links.findIndex((l) => esSimple(l) && (l.url ?? '/') === (link.url ?? '/')) !== links.indexOf(link);
 
 export const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -222,7 +229,7 @@ export const Header = () => {
                 <nav className="hidden md:flex justify-end gap-4">
                     <ul className="flex gap-6 items-center">
                         {menu.links.map((link: MenuLink) => (
-                            <NavLink key={link.id} link={link} onClose={closeMenu} />
+                            <NavLink key={link.id} link={link} duplicado={esDuplicado(menu.links, link)} onClose={closeMenu} />
                         ))}
                     </ul>
                 </nav>
@@ -244,7 +251,7 @@ export const Header = () => {
                 <nav className="md:hidden border-t border-fmgm-blue/10 px-6 py-4">
                     <ul className="flex flex-col gap-4 items-center">
                         {menu.links.map((link: MenuLink) => (
-                            <NavLink key={link.id} link={link} mobile onClose={closeMenu} />
+                            <NavLink key={link.id} link={link} mobile duplicado={esDuplicado(menu.links, link)} onClose={closeMenu} />
                         ))}
                     </ul>
                 </nav>
