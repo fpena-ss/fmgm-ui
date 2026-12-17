@@ -42,6 +42,7 @@ export interface Info {
     contactInfo: ContactInfo;
     copyright: string;
     icon: Logo[];
+    imagen?: Logo | null;
     networks: Network[];
     politicaDatos?: FooterPdf | null;
     autorizacionDatos?: FooterPdf | null;

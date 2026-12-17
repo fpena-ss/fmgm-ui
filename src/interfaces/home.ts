@@ -5,6 +5,22 @@ export type ImagePosition = 'Left' | 'Right' | 'Up' | 'Down';
 
 export type LinkType = 'Button' | 'Link';
 
+export type EstiloFondo = 'ninguno' | 'blanco' | 'color' | 'curva';
+export type EstiloAlineacion = 'izquierda' | 'centro' | 'derecha';
+export type EstiloTamanoTexto = 'pequeno' | 'normal' | 'grande' | 'muy_grande';
+export type EstiloEspaciado = 'ninguno' | 'pequeno' | 'normal' | 'grande';
+
+/** Opciones de estilo compartidas por todos los bloques (componente `sections.estilo`). */
+export interface Estilo {
+    fondo?: EstiloFondo | null;
+    colorFondo?: string | null;
+    colorTexto?: string | null;
+    alineacionTexto?: EstiloAlineacion | null;
+    tamanoTexto?: EstiloTamanoTexto | null;
+    espaciadoSuperior?: EstiloEspaciado | null;
+    espaciadoInferior?: EstiloEspaciado | null;
+}
+
 
 export interface SectionLink {
     id: number;
@@ -16,12 +32,13 @@ export interface SectionLink {
 export interface Section {
     __component: 'sections.section';
     id: number;
-    title: string;
+    title?: string | null;
     text: BlocksContent;
     images: Logo[];
     imagesPosition: ImagePosition;
     links: SectionLink | null;
     anchorId?: string;
+    estilo?: Estilo | null;
 }
 
 export interface MediaSliderItem {
@@ -37,6 +54,7 @@ export interface SliderSection {
     title: string;
     items: MediaSliderItem[];
     anchorId?: string;
+    estilo?: Estilo | null;
 }
 
 export interface MediaSlider {
@@ -46,6 +64,7 @@ export interface MediaSlider {
     text: string;
     link: string;
     anchorId?: string;
+    estilo?: Estilo | null;
 }
 
 export interface TextSliderItem {
@@ -60,6 +79,7 @@ export interface TextSliderSection {
     title: string;
     items: TextSliderItem[];
     anchorId?: string;
+    estilo?: Estilo | null;
 }
 
 export type VistaProductos = 'grid' | 'compacto' | 'lista';
@@ -76,6 +96,7 @@ export interface ListaProductos {
     titulo?: string;
     vista?: VistaProductos;
     anchorId?: string;
+    estilo?: Estilo | null;
 }
 
 export interface DocumentoItem {
@@ -95,6 +116,7 @@ export interface GaleriaDocumentos {
     titulo?: string;
     documentos?: DocumentoItem[];
     anchorId?: string;
+    estilo?: Estilo | null;
 }
 
 export interface FormularioEmbebido {
@@ -104,6 +126,7 @@ export interface FormularioEmbebido {
     url: string;
     altura?: number;
     anchorId?: string;
+    estilo?: Estilo | null;
 }
 
 export interface Mapa {
@@ -117,9 +140,39 @@ export interface Mapa {
     etiqueta?: string;
     altura?: number;
     anchorId?: string;
+    estilo?: Estilo | null;
 }
 
-export type BodyComponent = Section | SliderSection | MediaSlider | TextSliderSection | ListaProductos | GaleriaDocumentos | FormularioEmbebido | Mapa;
+export interface Banner {
+    __component: 'sections.banner';
+    id: number;
+    imagen: Logo | null;
+    titulo?: string | null;
+    texto?: BlocksContent | null;
+    altura?: 'auto' | 'baja' | 'media' | 'alta' | null;
+    oscurecer?: 'ninguno' | 'suave' | 'medio' | 'fuerte' | null;
+    anchorId?: string;
+    estilo?: Estilo | null;
+}
+
+export interface CifraItem {
+    id: number;
+    valor: string;
+    etiqueta?: string | null;
+    icono?: Logo | null;
+}
+
+export interface Cifras {
+    __component: 'sections.cifras';
+    id: number;
+    titulo?: string | null;
+    items?: CifraItem[];
+    columnas?: 'dos' | 'tres' | 'cuatro' | null;
+    anchorId?: string;
+    estilo?: Estilo | null;
+}
+
+export type BodyComponent = Banner | Cifras | Section | SliderSection | MediaSlider | TextSliderSection | ListaProductos | GaleriaDocumentos | FormularioEmbebido | Mapa;
 
 export interface Home {
     data: {

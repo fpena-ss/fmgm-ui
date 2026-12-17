@@ -332,3 +332,13 @@ flowchart TD
     DynZone --> ReactComp
     ReactComp --> Browser
 ```
+
+---
+
+## Opciones de estilo, Banner y Cifras
+
+- **`sections.estilo`** (campo `estilo` en todos los bloques): fondo (`blanco`, `color` o `curva` a todo el ancho), color/tamaño/alineación del texto y espaciado superior/inferior. Se aplica en `EstiloWrapper` desde `DynamicZone`; sin configurar, el bloque se ve igual que antes.
+- **`sections.banner`**: imagen que ocupa todo el ancho de la página, con altura (`auto`, `baja`, `media`, `alta`), oscurecimiento y título/texto opcionales encima. Para la imagen del footer se usa el campo `imagen` del componente `footer.footer`.
+- **`sections.cifras`**: cuadrícula de cifras (valor + etiqueta + icono opcional) de 2, 3 o 4 columnas.
+- **`SmartLink`** (`src/shared/components/SmartLink.tsx`): usarlo para cualquier URL que venga del CMS; acepta externas, `mailto:`, anclas y rutas internas.
+- **`toEmbedUrl`** (`src/shared/utils/embed.ts`): convierte enlaces de YouTube/Vimeo (o el `<iframe>` completo) en URL embebible.

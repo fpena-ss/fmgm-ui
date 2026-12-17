@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import type { MediaSlider as MediaSliderType } from "@interfaces/home";
 import { MediaRenderer } from "@shared/components/MediaRenderer";
+import { SmartLink } from "@shared/components/SmartLink";
 
 export const MediaSlider = ({ media }: { media: MediaSliderType }) => (
     <div id={media.anchorId || undefined} className="py-12 scroll-mt-20 text-center">
@@ -16,10 +16,10 @@ export const MediaSlider = ({ media }: { media: MediaSliderType }) => (
             <p className="mt-4 text-fmgm-blue font-medium text-lg">{media.text}</p>
         )}
         {media.link && (
-            <Link to={media.link} className="inline-flex items-center gap-1 mt-2 text-fmgm-green hover:text-fmgm-blue">
+            <SmartLink to={media.link} className="inline-flex items-center gap-1 mt-2 text-fmgm-green hover:text-fmgm-blue">
                 <span>Ver más</span>
                 <ArrowRightIcon className="w-4 h-4" />
-            </Link>
+            </SmartLink>
         )}
     </div>
 );

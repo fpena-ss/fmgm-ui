@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import { EnvelopeIcon, PhoneIcon, ArrowDownTrayIcon, ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 import { useFooterQuery } from "@api/queries/footer.query";
 import type { Info, FooterLink, Network, NetworkType } from "@interfaces/footer";
+import { SmartLink } from "@shared/components/SmartLink";
 import { InstagramIcon, FacebookIcon, LinkedInIcon, LinkIcon } from "@shared/components/icons/SocialIcons";
 
 const networkIcons: Record<NetworkType, React.FC<{ className?: string }>> = {
@@ -35,6 +35,14 @@ export const Footer = () => {
 
     return (
         <footer className="bg-fmgm-blue mt-auto">
+            {footer.imagen?.url && (
+                <img
+                    src={`${import.meta.env.VITE_API_URL}${footer.imagen.url}`}
+                    alt={footer.imagen.alt || ''}
+                    className="block w-full h-auto"
+                    loading="lazy"
+                />
+            )}
             <div className="max-w-7xl mx-auto px-6 py-12">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {footer.legalInfo && (
@@ -45,12 +53,12 @@ export const Footer = () => {
                             <ul className="space-y-2">
                                 {footer.legalInfo.links?.map((link: FooterLink) => (
                                     <li key={link.id}>
-                                        <Link
+                                        <SmartLink
                                             to={link.url}
                                             className="text-fmgm-green hover:text-fmgm-lime transition-colors text-sm"
                                         >
                                             {link.text}
-                                        </Link>
+                                        </SmartLink>
                                     </li>
                                 ))}
                             </ul>

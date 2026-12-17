@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TiendaRouteImport } from './routes/tienda'
+import { Route as QuienesSomosRouteImport } from './routes/quienes-somos'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as IndexRouteImport } from './routes/index'
@@ -19,6 +20,11 @@ import { Route as LineasSlugRouteImport } from './routes/lineas.$slug'
 const TiendaRoute = TiendaRouteImport.update({
   id: '/tienda',
   path: '/tienda',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuienesSomosRoute = QuienesSomosRouteImport.update({
+  id: '/quienes-somos',
+  path: '/quienes-somos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/contact': typeof ContactRoute
+  '/quienes-somos': typeof QuienesSomosRoute
   '/tienda': typeof TiendaRoute
   '/lineas/$slug': typeof LineasSlugRoute
   '/p/$slug': typeof PSlugRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/contact': typeof ContactRoute
+  '/quienes-somos': typeof QuienesSomosRoute
   '/tienda': typeof TiendaRoute
   '/lineas/$slug': typeof LineasSlugRoute
   '/p/$slug': typeof PSlugRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/contact': typeof ContactRoute
+  '/quienes-somos': typeof QuienesSomosRoute
   '/tienda': typeof TiendaRoute
   '/lineas/$slug': typeof LineasSlugRoute
   '/p/$slug': typeof PSlugRoute
@@ -78,16 +87,25 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/contact'
+    | '/quienes-somos'
     | '/tienda'
     | '/lineas/$slug'
     | '/p/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about-us' | '/contact' | '/tienda' | '/lineas/$slug' | '/p/$slug'
+  to:
+    | '/'
+    | '/about-us'
+    | '/contact'
+    | '/quienes-somos'
+    | '/tienda'
+    | '/lineas/$slug'
+    | '/p/$slug'
   id:
     | '__root__'
     | '/'
     | '/about-us'
     | '/contact'
+    | '/quienes-somos'
     | '/tienda'
     | '/lineas/$slug'
     | '/p/$slug'
@@ -97,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
   ContactRoute: typeof ContactRoute
+  QuienesSomosRoute: typeof QuienesSomosRoute
   TiendaRoute: typeof TiendaRoute
   LineasSlugRoute: typeof LineasSlugRoute
   PSlugRoute: typeof PSlugRoute
@@ -109,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/tienda'
       fullPath: '/tienda'
       preLoaderRoute: typeof TiendaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quienes-somos': {
+      id: '/quienes-somos'
+      path: '/quienes-somos'
+      fullPath: '/quienes-somos'
+      preLoaderRoute: typeof QuienesSomosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -153,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
   ContactRoute: ContactRoute,
+  QuienesSomosRoute: QuienesSomosRoute,
   TiendaRoute: TiendaRoute,
   LineasSlugRoute: LineasSlugRoute,
   PSlugRoute: PSlugRoute,

@@ -4,24 +4,11 @@ import { useAboutUsQuery } from "@api/queries/about-us.query";
 import type { AboutUs as AboutUsType, IndexedSection, VideoEmbed } from "@interfaces/about-us";
 import { Loading } from "@shared/components/Loading";
 import { ErrorMessage } from "@shared/components/ErrorMessage";
+import { toEmbedUrl } from "@shared/utils/embed";
 import { DynamicZone } from "@shared/components/sections/DynamicZone";
 
-const getYoutubeEmbedUrl = (url: string): string => {
-    const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([^&?/]+)/);
-    if (match) return `https://www.youtube.com/embed/${match[1]}`;
-    return url;
-};
-
-const getVimeoEmbedUrl = (url: string): string => {
-    const match = url.match(/vimeo\.com\/(\d+)/);
-    if (match) return `https://player.vimeo.com/video/${match[1]}`;
-    return url;
-};
-
 const VideoEmbedCard = ({ video }: { video: VideoEmbed }) => {
-    let embedSrc = video.embedUrl;
-    if (video.plataforma === 'youtube') embedSrc = getYoutubeEmbedUrl(video.embedUrl);
-    else if (video.plataforma === 'vimeo') embedSrc = getVimeoEmbedUrl(video.embedUrl);
+    const embedSrc = toEmbedUrl(video.embedUrl);
 
     return (
         <div className="rounded-xl overflow-hidden border border-fmgm-green/30 shadow-md">
@@ -36,6 +23,7 @@ const VideoEmbedCard = ({ video }: { video: VideoEmbed }) => {
                     title={video.titulo ?? "Video"}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
+                    referrerPolicy="strict-origin-when-cross-origin"
                     className="absolute inset-0 w-full h-full"
                 />
             </div>

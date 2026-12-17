@@ -8,6 +8,7 @@ export const bodyPopulate = {
             populate: {
                 images: { fields: ['url', 'alternativeText', 'mime', 'ext'] },
                 links: '*',
+                estilo: '*',
             },
         },
         'sections.silder-section': {
@@ -17,16 +18,19 @@ export const bodyPopulate = {
                         media: { fields: ['url', 'alternativeText', 'mime', 'ext'] },
                     },
                 },
+                estilo: '*',
             },
         },
         'sections.media-slider': {
             populate: {
                 media: { fields: ['url', 'alternativeText', 'mime', 'ext'] },
+                estilo: '*',
             },
         },
         'sections.text-slider-section': {
             populate: {
                 items: '*',
+                estilo: '*',
             },
         },
         'sections.lista-productos': {
@@ -39,6 +43,7 @@ export const bodyPopulate = {
                         archivo: { fields: ['url', 'name', 'ext'] },
                     },
                 },
+                estilo: '*',
             },
         },
         'sections.formulario-embebido': {
@@ -46,6 +51,22 @@ export const bodyPopulate = {
         },
         'sections.mapa': {
             populate: '*',
+        },
+        'sections.banner': {
+            populate: {
+                imagen: { fields: ['url', 'alternativeText', 'mime', 'ext'] },
+                estilo: '*',
+            },
+        },
+        'sections.cifras': {
+            populate: {
+                items: {
+                    populate: {
+                        icono: { fields: ['url', 'alternativeText'] },
+                    },
+                },
+                estilo: '*',
+            },
         },
     },
 };

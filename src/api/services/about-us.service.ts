@@ -6,12 +6,17 @@ import { fetchJson } from '@api/helpers/fetchJson';
 export const getAboutUs = async () => {
     const query = qs.stringify({
         populate: {
+            // `secciones` es una Dynamic Zone: el populate debe ir por componente (`on`).
             secciones: {
-                populate: {
-                    imagenes: {
-                        fields: ['url', 'name', 'alternativeText'],
+                on: {
+                    'about.indexed-section': {
+                        populate: {
+                            imagenes: {
+                                fields: ['url', 'name', 'alternativeText'],
+                            },
+                            videosEmbedded: '*',
+                        },
                     },
-                    videosEmbedded: '*',
                 },
             },
             Body: bodyPopulate,

@@ -3,7 +3,6 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Bars3Icon, XMarkIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
 import { useHeaderQuery } from "@api/queries/header.query";
 import type { Menu, MenuLink, DropdownItem } from "@interfaces/menu";
-import { Avatar } from "@shared/components/Avatar";
 
 const NavLink = ({
     link,
@@ -171,10 +170,14 @@ export const Header = () => {
 
     return (
         <header className="w-full bg-fmgm-blue sticky top-0 z-50">
-            <div className="flex justify-between items-center px-6 py-4">
+            <div className="flex justify-between items-center px-6 py-2">
                 <Link to="/" onClick={closeMenu}>
                     <div className="flex items-center gap-4">
-                        <Avatar url={`${import.meta.env.VITE_API_URL}${menu.logo.url}`} alt={menu.title} />
+                        <img
+                            src={`${import.meta.env.VITE_API_URL}${menu.logo.url}`}
+                            alt={menu.title}
+                            className="w-16 h-16 md:w-24 md:h-24 object-contain"
+                        />
                         <h1 className="text-2xl font-bold text-fmgm-lime">{menu.title}</h1>
                     </div>
                 </Link>

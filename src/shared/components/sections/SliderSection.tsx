@@ -1,9 +1,9 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import type { SliderSection as SliderSectionType } from "@interfaces/home";
 import { useSlider } from "@shared/hooks/useSlider";
 import { SliderControls } from "@shared/components/SliderControls";
 import { MediaRenderer } from "@shared/components/MediaRenderer";
+import { SmartLink } from "@shared/components/SmartLink";
 
 export const SliderSection = ({ slider }: { slider: SliderSectionType }) => {
     const itemCount = slider.items?.length ?? 0;
@@ -39,10 +39,10 @@ export const SliderSection = ({ slider }: { slider: SliderSectionType }) => {
                         )}
                         {item.link && (
                             <div className="text-center md:text-left">
-                                <Link to={item.link} className="inline-flex items-center gap-1 text-fmgm-green hover:text-fmgm-blue text-sm mt-2">
+                                <SmartLink to={item.link} className="inline-flex items-center gap-1 text-fmgm-green hover:text-fmgm-blue text-sm mt-2">
                                     <span>Ver más</span>
                                     <ArrowRightIcon className="w-4 h-4" />
-                                </Link>
+                                </SmartLink>
                             </div>
                         )}
                     </div>

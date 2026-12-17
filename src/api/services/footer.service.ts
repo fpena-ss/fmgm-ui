@@ -22,6 +22,9 @@ export const getFooter = async () => {
                     icon: {
                         fields: ['url'],
                     },
+                    imagen: {
+                        fields: ['url', 'alternativeText'],
+                    },
                     networks: {
                         populate: {
                             icon: {

@@ -7,6 +7,9 @@ import { ListaProductos } from "./ListaProductos";
 import { GaleriaDocumentos } from "./GaleriaDocumentos";
 import { FormularioEmbebido } from "./FormularioEmbebido";
 import { Mapa } from "./Mapa";
+import { Banner } from "./Banner";
+import { Cifras } from "./Cifras";
+import { EstiloWrapper } from "./EstiloWrapper";
 
 export const DynamicZone = ({ components }: { components: BodyComponent[] }) => {
     const renderComponent = (component: BodyComponent) => {
@@ -27,10 +30,26 @@ export const DynamicZone = ({ components }: { components: BodyComponent[] }) => 
                 return <FormularioEmbebido key={component.id} component={component} />;
             case 'sections.mapa':
                 return <Mapa key={component.id} component={component} />;
+            case 'sections.banner':
+                return <Banner key={component.id} banner={component} />;
+            case 'sections.cifras':
+                return <Cifras key={component.id} component={component} />;
             default:
                 return null;
         }
     };
 
-    return <>{components?.map((component) => renderComponent(component))}</>;
+    return (
+        <>
+            {components?.map((component) => {
+                const content = renderComponent(component);
+                if (!content) return null;
+                return (
+                    <EstiloWrapper key={`${component.__component}-${component.id}`} estilo={component.estilo}>
+                        {content}
+                    </EstiloWrapper>
+                );
+            })}
+        </>
+    );
 };
