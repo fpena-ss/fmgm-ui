@@ -41,7 +41,7 @@ export const Section = ({ section }: { section: SectionType }) => {
             )}
             <div className={showHorizontalLayout ? 'md:w-1/2' : 'w-full'}>
                 {section.title && (
-                    <h2 className="text-3xl md:text-4xl font-semibold text-fmgm-blue mb-4 text-center md:text-left">{section.title}</h2>
+                    <h2 className="sec-title text-3xl md:text-5xl font-semibold text-fmgm-blue mb-5 text-center md:text-left">{section.title}</h2>
                 )}
                 {section.text && (
                     <div className="prose prose-lg max-w-none">

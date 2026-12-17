@@ -30,10 +30,10 @@ export const Cifras = ({ component }: { component: CifrasType }) => {
                 </div>
             )}
             {/* Banda de impacto: azul oscuro a todo el ancho, números grandes en lima */}
-            <div className="cifras-impacto w-screen ml-[calc(50%-50vw)] bg-fmgm-blue">
+            <div className="cifras-impacto w-screen ml-[calc(50%-50vw)] bg-fmgm-blue rounded-[2.5rem] md:rounded-[4rem] overflow-hidden relative">
                 <div className="max-w-7xl mx-auto px-6 py-14 md:py-20">
                     {component.titulo && !franja && (
-                        <h2 className="text-3xl md:text-4xl font-semibold text-white mb-10 text-center">{component.titulo}</h2>
+                        <h2 className="sec-title sec-title-claro text-3xl md:text-5xl font-semibold text-white mb-10 text-center">{component.titulo}</h2>
                     )}
                     <div className={`grid gap-5 ${COLUMNAS[component.columnas ?? "tres"]}`}>
                         {items.map((item) => (

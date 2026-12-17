@@ -126,7 +126,7 @@ export const Banner = ({ banner }: { banner: BannerType }) => {
         <div
             id={banner.anchorId || undefined}
             data-hero-menu={banner.superponerMenu ? "" : undefined}
-            className="relative w-screen ml-[calc(50%-50vw)] overflow-hidden scroll-mt-20"
+            className="relative w-screen ml-[calc(50%-50vw)] overflow-hidden scroll-mt-20 rounded-b-[2.5rem] md:rounded-b-[4rem]"
             style={{
                 ...(altura ? { height: altura } : {}),
                 // El menú es sticky y ocupa espacio: se compensa su alto para que el banner quede debajo de él.

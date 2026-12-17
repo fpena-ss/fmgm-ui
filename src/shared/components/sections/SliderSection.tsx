@@ -19,7 +19,7 @@ export const SliderSection = ({ slider }: { slider: SliderSectionType }) => {
 
     return (
         <div id={slider.anchorId || undefined} className="py-12 scroll-mt-20">
-            <h2 className="text-3xl md:text-4xl font-semibold text-fmgm-blue mb-8 text-center">{slider.title}</h2>
+            <h2 className="sec-title text-3xl md:text-5xl font-semibold text-fmgm-blue mb-8 text-center">{slider.title}</h2>
             <div 
                 ref={containerRef}
                 className="flex gap-6 overflow-x-auto pb-4 scroll-smooth scrollbar-hide"

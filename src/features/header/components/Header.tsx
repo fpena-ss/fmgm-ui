@@ -30,8 +30,8 @@ const NavLink = ({
     }, [dropdownOpen]);
 
     const baseClass = mobile
-        ? "block text-fmgm-green hover:text-fmgm-lime transition-colors py-2 text-lg text-center w-full"
-        : "text-fmgm-green hover:text-fmgm-lime transition-colors text-sm font-medium";
+        ? "block text-fmgm-blue hover:text-fmgm-green transition-colors py-2 text-lg text-center w-full rounded-full"
+        : "text-fmgm-blue/85 hover:text-fmgm-green hover:bg-fmgm-green/10 transition-colors text-sm font-medium px-3.5 py-2 rounded-full";
 
     const handleAnchorClick = () => {
         onClose();
@@ -150,7 +150,7 @@ const NavLink = ({
                     onClose();
                     navigate({ to: absoluteUrl as '/' });
                 }}
-                className={`${baseClass} ${location.pathname === absoluteUrl ? 'text-fmgm-lime! font-semibold' : ''}`}
+                className={`${baseClass} ${location.pathname === absoluteUrl ? 'text-fmgm-lime! bg-fmgm-green font-semibold' : ''}`}
             >
                 {link.title}
             </a>
@@ -196,21 +196,26 @@ export const Header = () => {
     return (
         <header
             ref={headerRef}
-            className={`w-full sticky top-0 z-50 transition-colors ${
-                overHero && !isMenuOpen ? "hero-menu bg-linear-to-b from-black/75 via-black/45 to-transparent" : "bg-fmgm-blue/95 backdrop-blur-md shadow-lg shadow-fmgm-blue/20"
+            className={`w-full sticky top-0 z-50 px-3 md:px-6 pt-3 pointer-events-none ${
+                overHero && !isMenuOpen ? "hero-menu" : ""
             }`}
             // Sobre una foto: sombra en el texto para que se lea con cualquier imagen.
             style={overHero && !isMenuOpen ? { textShadow: "0 1px 6px rgba(0,0,0,0.85)" } : undefined}
         >
-            <div className="flex justify-between items-center px-6 py-2">
+            <div className={`pointer-events-auto max-w-7xl mx-auto rounded-[2rem] backdrop-blur-xl transition-colors ${
+                overHero && !isMenuOpen
+                    ? "bg-black/30 border border-white/15"
+                    : "bg-fmgm-cream/90 border border-fmgm-blue/10 shadow-lg shadow-fmgm-blue/10"
+            }`}>
+            <div className="flex justify-between items-center px-5 py-2">
                 <Link to="/" onClick={closeMenu}>
                     <div className="flex items-center gap-4">
                         <img
                             src={`${import.meta.env.VITE_API_URL}${menu.logo.url}`}
                             alt={menu.title}
-                            className="w-16 h-16 md:w-24 md:h-24 object-contain"
+                            className="w-12 h-12 md:w-14 md:h-14 object-contain"
                         />
-                        <h1 className="text-2xl font-bold text-fmgm-lime">{menu.title}</h1>
+                        <h1 className={`text-lg md:text-xl font-semibold ${overHero && !isMenuOpen ? "text-white" : "text-fmgm-blue"}`}>{menu.title}</h1>
                     </div>
                 </Link>
 
@@ -223,7 +228,7 @@ export const Header = () => {
                 </nav>
 
                 <button
-                    className="md:hidden text-fmgm-lime p-2"
+                    className={`md:hidden p-2 ${overHero && !isMenuOpen ? "text-white" : "text-fmgm-blue"}`}
                     onClick={toggleMenu}
                     aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
                 >
@@ -236,7 +241,7 @@ export const Header = () => {
             </div>
 
             {isMenuOpen && (
-                <nav className="md:hidden bg-fmgm-blue border-t border-fmgm-green/30 px-6 py-4">
+                <nav className="md:hidden border-t border-fmgm-blue/10 px-6 py-4">
                     <ul className="flex flex-col gap-4 items-center">
                         {menu.links.map((link: MenuLink) => (
                             <NavLink key={link.id} link={link} mobile onClose={closeMenu} />
@@ -244,6 +249,7 @@ export const Header = () => {
                     </ul>
                 </nav>
             )}
+            </div>
         </header>
     );
 };
