@@ -43,6 +43,8 @@ export interface Info {
     copyright: string;
     icon: Logo[];
     imagen?: Logo | null;
+    imagenModo?: 'fondo' | 'arriba' | null;
+    imagenOscurecer?: 'suave' | 'medio' | 'fuerte' | null;
     networks: Network[];
     politicaDatos?: FooterPdf | null;
     autorizacionDatos?: FooterPdf | null;

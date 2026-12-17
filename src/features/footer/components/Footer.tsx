@@ -27,15 +27,38 @@ const NetworkIcon = ({ network }: { network: Network }) => {
     return <Icon className="w-6 h-6" />;
 };
 
+// Porcentaje del azul de la marca que oscurece la foto de fondo del footer.
+const OSCURECER_PCT: Record<string, number> = { suave: 45, medio: 65, fuerte: 85 };
+
 export const Footer = () => {
     const { data } = useFooterQuery();
     const footer: Info | undefined = data?.data?.info;
 
     if (!footer) return null;
 
+    // Por defecto la imagen se integra como fondo del footer; "arriba" la deja como tira sobre el contenido.
+    const imagenDeFondo = footer.imagenModo !== "arriba";
+
     return (
-        <footer className="bg-fmgm-blue mt-auto">
-            {footer.imagen?.url && (
+        <footer className={`bg-fmgm-blue mt-auto relative overflow-hidden ${imagenDeFondo ? "footer-bg-image" : ""}`}>
+            {footer.imagen?.url && imagenDeFondo && (
+                <>
+                    <img
+                        src={`${import.meta.env.VITE_API_URL}${footer.imagen.url}`}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover"
+                        loading="lazy"
+                    />
+                    <div
+                        className="absolute inset-0"
+                        style={{
+                            backgroundColor: `color-mix(in srgb, var(--color-fmgm-blue) ${OSCURECER_PCT[footer.imagenOscurecer ?? "medio"]}%, transparent)`,
+                        }}
+                    />
+                </>
+            )}
+            {footer.imagen?.url && !imagenDeFondo && (
                 <img
                     src={`${import.meta.env.VITE_API_URL}${footer.imagen.url}`}
                     alt={footer.imagen.alt || ''}
@@ -43,7 +66,7 @@ export const Footer = () => {
                     loading="lazy"
                 />
             )}
-            <div className="max-w-7xl mx-auto px-6 py-12">
+            <div className="relative max-w-7xl mx-auto px-6 py-12">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {footer.legalInfo && (
                         <div className="space-y-4">

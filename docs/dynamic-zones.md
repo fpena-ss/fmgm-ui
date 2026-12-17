@@ -363,3 +363,11 @@ sin título, p. ej. el Home).
 - **Fuentes:** en Theme se pueden subir `fuenteTitulos` y `fuenteTextos` (woff2, woff, ttf u otf).
   Se cargan con `@font-face` desde `ThemeProvider`; sin ellas se usa Poppins.
   Importante: desplegar el servidor ANTES que el frontend, porque el frontend ya pide esos campos.
+
+## Palabras destacadas y footer con imagen
+
+- **`palabraDestacada` (Banner):** se busca por coincidencia, no por texto exacto: ignora mayúsculas y tildes,
+  acepta varias palabras separadas por coma y resalta la palabra completa donde aparezca
+  (`energia, territorio` resalta "Energía" y "TERRITORIOS").
+- **Footer `imagen`:** por defecto es el fondo del footer, con el contenido encima y un velo azul
+  (`imagenOscurecer`: suave, medio, fuerte). `imagenModo: arriba` la deja como tira sobre el contenido.

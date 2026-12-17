@@ -133,3 +133,15 @@ body {
 .hero-menu nav button {
   color: #ffffff !important;
 }
+
+/* Footer con foto de fondo: enlaces y textos claros para que se lean con cualquier imagen */
+.footer-bg-image {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+.footer-bg-image a,
+.footer-bg-image .text-fmgm-green {
+  color: #ffffff;
+}
+.footer-bg-image a:hover {
+  color: var(--color-fmgm-lime);
+}

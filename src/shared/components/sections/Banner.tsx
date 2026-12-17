@@ -35,16 +35,61 @@ const VERTICAL: Record<string, string> = {
     abajo: "items-end pb-12",
 };
 
-/** Título con una palabra o frase pintada en otro color (`palabraDestacada`). */
+/** Minúsculas y sin tildes, un carácter por carácter original (conserva los índices del título). */
+const normalizar = (texto: string) =>
+    Array.from(texto, (c) => c.normalize("NFD")[0].toLowerCase()).join("");
+
+/**
+ * Título con palabras destacadas por COINCIDENCIA, no por texto exacto: ignora
+ * mayúsculas y tildes, acepta varias palabras separadas por coma y resalta todas
+ * las apariciones y resalta la palabra completa ("energ" resalta "energía").
+ */
 const Titulo = ({ titulo, destacada, color }: { titulo: string; destacada?: string | null; color?: string | null }) => {
-    const palabra = destacada?.trim();
-    const index = palabra ? titulo.indexOf(palabra) : -1;
-    if (!palabra || index < 0) return <>{titulo}</>;
+    const terminos = (destacada ?? "")
+        .split(",")
+        .map((t) => normalizar(t.trim()))
+        .filter(Boolean);
+    if (terminos.length === 0) return <>{titulo}</>;
+
+    const base = normalizar(titulo);
+    const marcado = new Array<boolean>(titulo.length).fill(false);
+    for (const termino of terminos) {
+        for (let i = base.indexOf(termino); i >= 0; i = base.indexOf(termino, i + termino.length)) {
+            for (let j = i; j < i + termino.length; j++) marcado[j] = true;
+        }
+    }
+    if (!marcado.includes(true)) return <>{titulo}</>;
+
+    // Extiende cada coincidencia a la palabra completa ("territorio" resalta "territorios").
+    const esLetra = (c: string) => /[\p{L}\p{N}]/u.test(c);
+    const letras = Array.from(titulo);
+    const completo = [...marcado];
+    marcado.forEach((m, i) => {
+        if (!m) return;
+        for (let j = i; j >= 0 && esLetra(letras[j]); j--) completo[j] = true;
+        for (let j = i; j < letras.length && esLetra(letras[j]); j++) completo[j] = true;
+    });
+    for (let i = 0; i < marcado.length; i++) marcado[i] = completo[i];
+
+    // Une los caracteres consecutivos con el mismo estado en segmentos.
+    const chars = Array.from(titulo);
+    const segmentos: { texto: string; resaltado: boolean }[] = [];
+    chars.forEach((c, i) => {
+        const ultimo = segmentos[segmentos.length - 1];
+        if (ultimo && ultimo.resaltado === marcado[i]) ultimo.texto += c;
+        else segmentos.push({ texto: c, resaltado: marcado[i] });
+    });
     return (
         <>
-            {titulo.slice(0, index)}
-            <span style={{ color: color || "var(--color-fmgm-lime, #E1E049)" }}>{palabra}</span>
-            {titulo.slice(index + palabra.length)}
+            {segmentos.map((seg, i) =>
+                seg.resaltado ? (
+                    <span key={i} style={{ color: color || "var(--color-fmgm-lime, #E1E049)" }}>
+                        {seg.texto}
+                    </span>
+                ) : (
+                    <span key={i}>{seg.texto}</span>
+                ),
+            )}
         </>
     );
 };
