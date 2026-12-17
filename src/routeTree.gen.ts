@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TiendaRouteImport } from './routes/tienda'
 import { Route as QuienesSomosRouteImport } from './routes/quienes-somos'
-import { Route as DemoComponentesRouteImport } from './routes/demo-componentes'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as IndexRouteImport } from './routes/index'
@@ -26,11 +25,6 @@ const TiendaRoute = TiendaRouteImport.update({
 const QuienesSomosRoute = QuienesSomosRouteImport.update({
   id: '/quienes-somos',
   path: '/quienes-somos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoComponentesRoute = DemoComponentesRouteImport.update({
-  id: '/demo-componentes',
-  path: '/demo-componentes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -63,7 +57,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/contact': typeof ContactRoute
-  '/demo-componentes': typeof DemoComponentesRoute
   '/quienes-somos': typeof QuienesSomosRoute
   '/tienda': typeof TiendaRoute
   '/lineas/$slug': typeof LineasSlugRoute
@@ -73,7 +66,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/contact': typeof ContactRoute
-  '/demo-componentes': typeof DemoComponentesRoute
   '/quienes-somos': typeof QuienesSomosRoute
   '/tienda': typeof TiendaRoute
   '/lineas/$slug': typeof LineasSlugRoute
@@ -84,7 +76,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/contact': typeof ContactRoute
-  '/demo-componentes': typeof DemoComponentesRoute
   '/quienes-somos': typeof QuienesSomosRoute
   '/tienda': typeof TiendaRoute
   '/lineas/$slug': typeof LineasSlugRoute
@@ -96,7 +87,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/contact'
-    | '/demo-componentes'
     | '/quienes-somos'
     | '/tienda'
     | '/lineas/$slug'
@@ -106,7 +96,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/contact'
-    | '/demo-componentes'
     | '/quienes-somos'
     | '/tienda'
     | '/lineas/$slug'
@@ -116,7 +105,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/contact'
-    | '/demo-componentes'
     | '/quienes-somos'
     | '/tienda'
     | '/lineas/$slug'
@@ -127,7 +115,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
   ContactRoute: typeof ContactRoute
-  DemoComponentesRoute: typeof DemoComponentesRoute
   QuienesSomosRoute: typeof QuienesSomosRoute
   TiendaRoute: typeof TiendaRoute
   LineasSlugRoute: typeof LineasSlugRoute
@@ -148,13 +135,6 @@ declare module '@tanstack/react-router' {
       path: '/quienes-somos'
       fullPath: '/quienes-somos'
       preLoaderRoute: typeof QuienesSomosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo-componentes': {
-      id: '/demo-componentes'
-      path: '/demo-componentes'
-      fullPath: '/demo-componentes'
-      preLoaderRoute: typeof DemoComponentesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -199,7 +179,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
   ContactRoute: ContactRoute,
-  DemoComponentesRoute: DemoComponentesRoute,
   QuienesSomosRoute: QuienesSomosRoute,
   TiendaRoute: TiendaRoute,
   LineasSlugRoute: LineasSlugRoute,
