@@ -5,7 +5,7 @@ export type ImagePosition = 'Left' | 'Right' | 'Up' | 'Down';
 
 export type LinkType = 'Button' | 'Link';
 
-export type EstiloFondo = 'ninguno' | 'blanco' | 'color' | 'curva';
+export type EstiloFondo = 'ninguno' | 'blanco' | 'color' | 'curva' | 'tarjeta';
 export type EstiloAlineacion = 'izquierda' | 'centro' | 'derecha';
 export type EstiloTamanoTexto = 'pequeno' | 'normal' | 'grande' | 'muy_grande';
 export type EstiloEspaciado = 'ninguno' | 'pequeno' | 'normal' | 'grande';
@@ -14,6 +14,7 @@ export type EstiloEspaciado = 'ninguno' | 'pequeno' | 'normal' | 'grande';
 export interface Estilo {
     fondo?: EstiloFondo | null;
     colorFondo?: string | null;
+    colorFondoFin?: string | null;
     colorTexto?: string | null;
     alineacionTexto?: EstiloAlineacion | null;
     tamanoTexto?: EstiloTamanoTexto | null;
@@ -36,6 +37,7 @@ export interface Section {
     text: BlocksContent;
     images: Logo[];
     imagesPosition: ImagePosition;
+    anchoImagen?: 'normal' | 'mediana' | 'ancho' | 'pantalla' | null;
     links: SectionLink | null;
     anchorId?: string;
     estilo?: Estilo | null;
@@ -176,6 +178,9 @@ export interface Cifras {
     __component: 'sections.cifras';
     id: number;
     titulo?: string | null;
+    franjaTitulo?: boolean | null;
+    colorFranja?: string | null;
+    colorNumero?: string | null;
     items?: CifraItem[];
     columnas?: 'dos' | 'tres' | 'cuatro' | null;
     anchorId?: string;

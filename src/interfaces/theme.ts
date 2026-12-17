@@ -1,3 +1,9 @@
+export interface ThemeFont {
+    url: string;
+    ext?: string | null;
+    name?: string | null;
+}
+
 export interface ThemeColors {
     fmgmBlueColor: string | null;
     fmgmGreenColor: string | null;
@@ -5,8 +11,13 @@ export interface ThemeColors {
     fmgmBackgroudColor: string | null;
 }
 
+export interface ThemeData extends ThemeColors {
+    fuenteTitulos?: ThemeFont | null;
+    fuenteTextos?: ThemeFont | null;
+}
+
 export interface ThemeResponse {
-    data: ThemeColors | null;
+    data: ThemeData | null;
 }
 
 // Colores por defecto del tema

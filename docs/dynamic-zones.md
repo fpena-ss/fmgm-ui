@@ -351,3 +351,15 @@ flowchart TD
 `video` (de fondo, con la imagen como póster y botón de pausa) y `superponerMenu`
 (el menú se vuelve transparente sobre el banner; solo funciona si es el primer bloque de una página
 sin título, p. ej. el Home).
+
+## Cifras, tarjeta, ancho de imagen y fuentes
+
+- **Cifras:** `franjaTitulo` + `colorFranja` ponen el título en una franja de color a todo el ancho;
+  `colorNumero` pinta los valores. `etiqueta` admite descripciones largas (se muestran en gris, más pequeñas).
+- **Estilo `fondo: tarjeta`:** caja con esquinas redondeadas y degradado de `colorFondo` a `colorFondoFin`
+  (texto blanco por defecto). `colorFondoFin` también hace degradado en `fondo: color`.
+- **Section `anchoImagen`:** `normal` (angosta), `mediana`, `ancho` (todo el contenedor) o `pantalla`
+  (a todo el ancho de la ventana; solo con la imagen arriba o abajo).
+- **Fuentes:** en Theme se pueden subir `fuenteTitulos` y `fuenteTextos` (woff2, woff, ttf u otf).
+  Se cargan con `@font-face` desde `ThemeProvider`; sin ellas se usa Poppins.
+  Importante: desplegar el servidor ANTES que el frontend, porque el frontend ya pide esos campos.
