@@ -20,38 +20,44 @@ export const Cifras = ({ component }: { component: CifrasType }) => {
     const colorNumero = component.colorNumero || undefined;
 
     return (
-        <section id={component.anchorId || undefined} className="w-full scroll-mt-20">
+        <section id={component.anchorId || undefined} className="w-full scroll-mt-20 my-8">
             {component.titulo && franja && (
                 <div
                     className="w-screen ml-[calc(50%-50vw)] py-6 text-center"
                     style={{ backgroundColor: component.colorFranja || "var(--color-fmgm-green)" }}
                 >
-                    <h2 className="text-3xl md:text-4xl font-bold text-white px-6">{component.titulo}</h2>
+                    <h2 className="text-3xl md:text-4xl font-semibold text-white px-6">{component.titulo}</h2>
                 </div>
             )}
-            <div className={franja ? "pt-12 pb-12" : "py-12"}>
-                {component.titulo && !franja && (
-                    <h2 className="text-3xl font-bold text-fmgm-blue mb-8 text-center">{component.titulo}</h2>
-                )}
-                <div className={`grid gap-x-8 gap-y-10 ${COLUMNAS[component.columnas ?? "tres"]}`}>
-                    {items.map((item) => (
-                        <div key={item.id} className="flex flex-col items-center text-center gap-2">
-                            {item.icono?.url && (
-                                <MediaRenderer media={item.icono} className="w-14 h-14 object-contain mb-1" />
-                            )}
-                            <span
-                                className="text-4xl md:text-5xl font-bold text-fmgm-green"
-                                style={colorNumero ? { color: colorNumero } : undefined}
+            {/* Banda de impacto: azul oscuro a todo el ancho, números grandes en lima */}
+            <div className="cifras-impacto w-screen ml-[calc(50%-50vw)] bg-fmgm-blue">
+                <div className="max-w-7xl mx-auto px-6 py-14 md:py-20">
+                    {component.titulo && !franja && (
+                        <h2 className="text-3xl md:text-4xl font-semibold text-white mb-10 text-center">{component.titulo}</h2>
+                    )}
+                    <div className={`grid gap-5 ${COLUMNAS[component.columnas ?? "tres"]}`}>
+                        {items.map((item) => (
+                            <div
+                                key={item.id}
+                                className="flex flex-col items-center text-center gap-2 rounded-3xl border border-fmgm-green/70 px-6 py-8 transition-colors hover:border-fmgm-lime hover:bg-white/5"
                             >
-                                {item.valor}
-                            </span>
-                            {item.etiqueta && (
-                                <span className="cifra-etiqueta text-sm md:text-base text-gray-600 leading-relaxed max-w-xs">
-                                    {item.etiqueta}
+                                {item.icono?.url && (
+                                    <MediaRenderer media={item.icono} className="w-14 h-14 object-contain mb-1" />
+                                )}
+                                <span
+                                    className="font-serif text-5xl md:text-6xl font-semibold text-fmgm-lime"
+                                    style={colorNumero ? { color: colorNumero } : undefined}
+                                >
+                                    {item.valor}
                                 </span>
-                            )}
-                        </div>
-                    ))}
+                                {item.etiqueta && (
+                                    <span className="cifra-etiqueta text-sm md:text-base text-white/75 leading-relaxed max-w-xs">
+                                        {item.etiqueta}
+                                    </span>
+                                )}
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
         </section>

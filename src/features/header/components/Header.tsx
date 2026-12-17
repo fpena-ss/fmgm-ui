@@ -197,7 +197,7 @@ export const Header = () => {
         <header
             ref={headerRef}
             className={`w-full sticky top-0 z-50 transition-colors ${
-                overHero && !isMenuOpen ? "hero-menu bg-linear-to-b from-black/75 via-black/45 to-transparent" : "bg-fmgm-blue"
+                overHero && !isMenuOpen ? "hero-menu bg-linear-to-b from-black/75 via-black/45 to-transparent" : "bg-fmgm-blue/95 backdrop-blur-md shadow-lg shadow-fmgm-blue/20"
             }`}
             // Sobre una foto: sombra en el texto para que se lea con cualquier imagen.
             style={overHero && !isMenuOpen ? { textShadow: "0 1px 6px rgba(0,0,0,0.85)" } : undefined}

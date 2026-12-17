@@ -4,10 +4,10 @@ import { MediaRenderer } from "@shared/components/MediaRenderer";
 import { SmartLink } from "@shared/components/SmartLink";
 
 const IMAGEN_CLASES: Record<string, string> = {
-    normal: "max-w-sm rounded-lg border-2 border-fmgm-green",
-    mediana: "w-full max-w-2xl rounded-lg border-2 border-fmgm-green",
-    ancho: "w-full rounded-lg border-2 border-fmgm-green",
-    pantalla: "w-full rounded-lg border-2 border-fmgm-green",
+    normal: "max-w-sm img-organica",
+    mediana: "w-full max-w-2xl img-organica",
+    ancho: "w-full img-organica",
+    pantalla: "w-full img-organica",
 };
 
 export const Section = ({ section }: { section: SectionType }) => {
@@ -20,7 +20,7 @@ export const Section = ({ section }: { section: SectionType }) => {
     const pantalla = ancho === "pantalla" && !showHorizontalLayout;
     const imgClass = IMAGEN_CLASES[pantalla ? "ancho" : ancho];
     const imgWrapper = pantalla
-        ? "w-screen ml-[calc(50%-50vw)] [&_img]:rounded-none [&_img]:border-0"
+        ? "w-screen ml-[calc(50%-50vw)] [&_img]:rounded-none [&_img]:shadow-none"
         : `flex flex-wrap gap-4 justify-center ${ancho !== "normal" ? "w-full" : ""}`;
 
     return (
@@ -41,7 +41,7 @@ export const Section = ({ section }: { section: SectionType }) => {
             )}
             <div className={showHorizontalLayout ? 'md:w-1/2' : 'w-full'}>
                 {section.title && (
-                    <h2 className="text-3xl font-bold text-fmgm-blue mb-4 text-center md:text-left">{section.title}</h2>
+                    <h2 className="text-3xl md:text-4xl font-semibold text-fmgm-blue mb-4 text-center md:text-left">{section.title}</h2>
                 )}
                 {section.text && (
                     <div className="prose prose-lg max-w-none">
@@ -52,10 +52,10 @@ export const Section = ({ section }: { section: SectionType }) => {
                     <div className="mt-6 text-center md:text-left">
                         <SmartLink
                             to={section.links.url}
-                            className={`inline-block px-6 py-3 rounded-lg font-medium transition-colors ${
+                            className={`${
                                 section.links.type === 'Button' 
-                                    ? 'bg-fmgm-green text-fmgm-lime hover:bg-fmgm-blue' 
-                                    : 'text-fmgm-green hover:text-fmgm-blue underline'
+                                    ? 'btn-pill bg-fmgm-green text-fmgm-lime hover:bg-fmgm-blue'
+                                    : 'inline-block font-medium text-fmgm-green hover:text-fmgm-blue underline underline-offset-4'
                             }`}
                         >
                             {section.links.text}

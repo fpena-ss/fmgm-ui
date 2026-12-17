@@ -9,7 +9,7 @@ export const ProyectoCard = ({ proyecto }: Props) => {
     const imagenPrincipal = proyecto.imagenes?.[0];
 
     return (
-        <article className="bg-white rounded-2xl overflow-hidden shadow-md border border-fmgm-green/20 flex flex-col hover:shadow-lg transition-shadow">
+        <article className="bg-white rounded-3xl overflow-hidden shadow-sm flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
             {imagenPrincipal ? (
                 <div className="aspect-video overflow-hidden">
                     <img
@@ -26,7 +26,7 @@ export const ProyectoCard = ({ proyecto }: Props) => {
             )}
 
             <div className="p-6 flex flex-col flex-1">
-                <h3 className="text-xl font-bold text-fmgm-blue mb-3">{proyecto.nombre}</h3>
+                <h3 className="text-xl font-semibold text-fmgm-blue mb-3">{proyecto.nombre}</h3>
                 <div className="prose prose-sm max-w-none text-fmgm-blue/70 flex-1 line-clamp-4">
                     <BlocksRenderer content={proyecto.descripcion as unknown as BlocksContent} />
                 </div>

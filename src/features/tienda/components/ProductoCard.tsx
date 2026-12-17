@@ -161,7 +161,7 @@ export const ProductoCard = ({ producto, whatsappNumero, whatsappMensaje, vista 
 
     /* ── VISTA GRID (default) ────────────────────────────────────── */
     return (
-        <article className={`bg-white rounded-2xl overflow-hidden shadow-md border flex flex-col transition-shadow duration-300 ${sinStock ? 'border-gray-200 opacity-80' : 'border-fmgm-green/20 hover:shadow-xl'}`}>
+        <article className={`bg-white rounded-3xl overflow-hidden shadow-sm border flex flex-col transition-all duration-300 ${sinStock ? 'border-gray-200 opacity-80' : 'border-transparent hover:shadow-xl hover:-translate-y-1'}`}>
             {producto.destacado && !sinStock && (
                 <div className="bg-fmgm-lime text-fmgm-blue text-xs font-bold px-3 py-1 text-center tracking-wide uppercase">
                     Destacado

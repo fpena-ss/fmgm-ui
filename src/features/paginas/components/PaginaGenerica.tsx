@@ -29,8 +29,8 @@ export const PaginaGenerica = ({ slug }: Props) => {
 
     return (
         <div className="w-full">
-            <div className="bg-fmgm-blue py-16 px-6 text-center">
-                <h1 className="text-4xl md:text-5xl font-bold text-fmgm-lime">
+            <div className="bg-fmgm-blue py-16 md:py-20 px-6 text-center rounded-b-[3rem]">
+                <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-fmgm-lime">
                     {pagina.titulo}
                 </h1>
             </div>

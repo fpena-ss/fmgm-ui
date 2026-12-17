@@ -158,7 +158,7 @@ export const Banner = ({ banner }: { banner: BannerType }) => {
                     <div className={`w-full max-w-7xl mx-auto px-6 text-white ${ALINEACION_TEXTO[alineacion]}`}>
                         <div className={alineacion === "izquierda" ? "max-w-3xl" : alineacion === "derecha" ? "max-w-3xl ml-auto" : "max-w-4xl mx-auto"}>
                             {banner.titulo && (
-                                <h2 className={`${TAMANO_TITULO[banner.tamanoTitulo ?? "normal"]} font-bold leading-tight drop-shadow`}>
+                                <h2 className={`${TAMANO_TITULO[banner.tamanoTitulo ?? "normal"]} font-semibold leading-[1.1] tracking-tight drop-shadow`}>
                                     <Titulo titulo={banner.titulo} destacada={banner.palabraDestacada} color={banner.colorDestacado} />
                                 </h2>
                             )}
@@ -170,7 +170,7 @@ export const Banner = ({ banner }: { banner: BannerType }) => {
                             {hasButton && (
                                 <SmartLink
                                     to={banner.botonUrl!}
-                                    className={`inline-block mt-6 px-8 py-3 rounded-xl font-bold shadow-lg transition-opacity hover:opacity-90 ${
+                                    className={`btn-pill mt-6 px-8 font-bold ${
                                         banner.botonEstilo === "secundario"
                                             ? "border-2 border-white text-white"
                                             : "bg-fmgm-lime text-fmgm-blue"

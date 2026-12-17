@@ -9,7 +9,7 @@ export const MediaSlider = ({ media }: { media: MediaSliderType }) => (
             <MediaRenderer
                 media={media.media}
                 alt={media.text}
-                className="max-w-2xl mx-auto rounded-lg border-2 border-fmgm-green"
+                className="max-w-2xl mx-auto img-organica"
             />
         )}
         {media.text && (

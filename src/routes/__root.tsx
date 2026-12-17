@@ -18,7 +18,7 @@ const RootLayout = () => (
   <>
     <ProvidersLayer>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-fmgm-background">
+      <div className="min-h-screen flex flex-col bg-fmgm-cream">
         <Header />
         <main className="flex-1">
           <Outlet />

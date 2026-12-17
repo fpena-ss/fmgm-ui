@@ -19,26 +19,26 @@ export const SliderSection = ({ slider }: { slider: SliderSectionType }) => {
 
     return (
         <div id={slider.anchorId || undefined} className="py-12 scroll-mt-20">
-            <h2 className="text-3xl font-bold text-fmgm-blue mb-8 text-center">{slider.title}</h2>
+            <h2 className="text-3xl md:text-4xl font-semibold text-fmgm-blue mb-8 text-center">{slider.title}</h2>
             <div 
                 ref={containerRef}
                 className="flex gap-6 overflow-x-auto pb-4 scroll-smooth scrollbar-hide"
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
                 {slider.items?.map((item) => (
-                    <div key={item.id} className="shrink-0 w-72">
+                    <div key={item.id} className="shrink-0 w-72 bg-white rounded-3xl p-3 pb-5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                         {item.media?.url && (
                             <MediaRenderer
                                 media={item.media}
                                 alt={item.text}
-                                className="w-full h-48 object-cover rounded-lg border-2 border-fmgm-green"
+                                className="w-full h-48 object-cover rounded-2xl"
                             />
                         )}
                         {item.text && (
-                            <p className="mt-3 text-fmgm-blue font-medium">{item.text}</p>
+                            <p className="mt-4 px-2 text-fmgm-blue font-medium">{item.text}</p>
                         )}
                         {item.link && (
-                            <div className="text-center md:text-left">
+                            <div className="px-2 text-center md:text-left">
                                 <SmartLink to={item.link} className="inline-flex items-center gap-1 text-fmgm-green hover:text-fmgm-blue text-sm mt-2">
                                     <span>Ver más</span>
                                     <ArrowRightIcon className="w-4 h-4" />

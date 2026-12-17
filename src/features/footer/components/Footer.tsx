@@ -40,7 +40,7 @@ export const Footer = () => {
     const imagenDeFondo = footer.imagenModo !== "arriba";
 
     return (
-        <footer className={`bg-fmgm-blue mt-auto relative overflow-hidden ${imagenDeFondo ? "footer-bg-image" : ""}`}>
+        <footer className={`bg-fmgm-blue mt-16 relative overflow-hidden rounded-t-[3rem] ${imagenDeFondo ? "footer-bg-image" : ""}`}>
             {footer.imagen?.url && imagenDeFondo && (
                 <>
                     <img
