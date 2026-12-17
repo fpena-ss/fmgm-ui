@@ -45,7 +45,7 @@ export const Banner = ({ banner }: { banner: BannerType }) => {
                             <h2 className="text-3xl md:text-5xl font-bold drop-shadow">{banner.titulo}</h2>
                         )}
                         {Array.isArray(banner.texto) && banner.texto.length > 0 && (
-                            <div className="prose prose-lg prose-invert max-w-none mt-4 drop-shadow">
+                            <div className="prose prose-lg banner-prose max-w-none mt-4 drop-shadow">
                                 <BlocksRenderer content={banner.texto as unknown as BlocksContent} />
                             </div>
                         )}

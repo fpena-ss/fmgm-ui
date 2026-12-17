@@ -112,3 +112,13 @@ body {
 .estilo-size h2 {
   font-size: calc(var(--estilo-size) * 2);
 }
+
+/* Texto del Banner: siempre claro sobre la imagen (.prose global lo dejaba oscuro) */
+.prose.banner-prose {
+  --tw-prose-body: #ffffff;
+  --tw-prose-headings: #ffffff;
+  --tw-prose-bold: #ffffff;
+  --tw-prose-links: #ffffff;
+  --tw-prose-bullets: #ffffff;
+  --tw-prose-counters: #ffffff;
+}
