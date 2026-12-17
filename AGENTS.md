@@ -19,6 +19,7 @@ pnpm lint && pnpm exec tsc -b && pnpm build
 - `src/api/{services,queries,helpers}`: capa de datos. Todo pasa por `fetchJson` + `buildApiUrl`. `helpers/bodyPopulate.ts` es el populate compartido del `Body`.
 - `src/interfaces/`: tipos de la API (`home.ts` tiene la unión `BodyComponent`).
 - `src/providers/ThemeProvider.tsx`: colores y fuentes desde el single type `theme` (sin fuentes subidas se usa Poppins).
+- `server/index.mjs`: servidor de producción (`pnpm start`): sirve `dist/` y entrega metas por ruta, `robots.txt`, `sitemap.xml` y 404 reales. Las metas del navegador salen de `src/shared/seo/useSeo.ts` (ver `docs/seo.md`).
 - `docs/`: `contexto-tecnico.md`, `frontend.md`, `dynamic-zones.md`, `guia-desarrollo.md`, `arquitectura.md`, `inicio-rapido.md`.
 
 ## Convenciones
@@ -26,6 +27,7 @@ pnpm lint && pnpm exec tsc -b && pnpm build
 - Las URLs de medios de Strapi son relativas: prefija `VITE_API_URL`. Imagen o video se decide con `mime` (`MediaRenderer`).
 - Cualquier URL que venga del CMS se muestra con `SmartLink` (acepta externas, `mailto:`, anclas e internas).
 - `<img>` con `loading="lazy"`; botones de solo icono con `aria-label`.
+- Cada página nueva llama a `useSeo(...)` y su servicio hace populate de `seo`; si agregas una ruta, añádela también a `metaForRoute` y al sitemap en `server/index.mjs`.
 - Páginas “de contenido” nuevas no necesitan ruta: se crean como `pagina` en el admin y viven en `/p/:slug`.
 - Los archivos de `src/routes` pueden exportar `Route` y su componente (la regla `react-refresh` está desactivada ahí).
 - Estado derivado: no uses `useEffect` para copiar props/consultas a `useState` (el lint lo marca); calcula el valor directamente.

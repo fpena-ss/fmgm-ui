@@ -5,10 +5,17 @@ import { Loading } from "@shared/components/Loading";
 import { ErrorMessage } from "@shared/components/ErrorMessage";
 import { DynamicZone } from "@shared/components/sections/DynamicZone";
 import { ContenidoIndexado } from "@shared/components/sections/ContenidoIndexado";
+import { useSeo } from "@shared/seo/useSeo";
+import { blocksToText } from "@shared/seo/seo";
 
 export const AboutUs = () => {
     const { data, isLoading, error } = useAboutUsQuery();
     const aboutUs: AboutUsType['data'] = data?.data;
+    useSeo({
+        titulo: aboutUs?.titulo,
+        descripcion: blocksToText(aboutUs?.secciones?.[0]?.cuerpo),
+        seo: aboutUs?.seo,
+    });
 
     if (isLoading) return <Loading />;
     if (error) return <ErrorMessage message={error.message} />;

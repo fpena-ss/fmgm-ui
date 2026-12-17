@@ -1,7 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { WrenchScrewdriverIcon } from "@heroicons/react/24/outline";
+import { useSeo } from "@shared/seo/useSeo";
 
-export const WorkInProgress = () => (
+export const WorkInProgress = () => {
+    useSeo({ titulo: 'Página no encontrada', noIndex: true });
+    return (
     <div className="w-full min-h-[60vh] flex items-center justify-center px-6">
         <div className="text-center max-w-md">
             <WrenchScrewdriverIcon className="w-24 h-24 mx-auto text-fmgm-green mb-6" />
@@ -19,4 +22,5 @@ export const WorkInProgress = () => (
             </Link>
         </div>
     </div>
-);
+    );
+};

@@ -1,3 +1,4 @@
+import type { SeoData } from '@shared/seo/seo';
 import type { BlocksContent } from "@strapi/blocks-react-renderer";
 import type { Logo } from "./shared";
 import type { BodyComponent } from "./home";
@@ -9,6 +10,7 @@ export interface Linea {
     descripcion?: BlocksContent;
     imagen?: Logo;
     orden: number;
+    seo?: SeoData | null;
     Body?: BodyComponent[];
 }
 

@@ -4,6 +4,7 @@ import { PageHero } from "@shared/components/PageHero";
 import { Loading } from "@shared/components/Loading";
 import { ErrorMessage } from "@shared/components/ErrorMessage";
 import { DynamicZone } from "@shared/components/sections/DynamicZone";
+import { useSeo } from "@shared/seo/useSeo";
 
 interface Props {
     slug: string;
@@ -11,6 +12,12 @@ interface Props {
 
 export const PaginaGenerica = ({ slug }: Props) => {
     const { data, isLoading, error } = usePaginaPorSlugQuery(slug);
+    const paginaSeo: Pagina | undefined = data?.data?.[0];
+    useSeo(
+        paginaSeo
+            ? { titulo: paginaSeo.titulo, seo: paginaSeo.seo }
+            : { titulo: isLoading ? undefined : 'Página no encontrada', noIndex: !isLoading },
+    );
 
     if (isLoading) return <Loading />;
     if (error) return <ErrorMessage message={(error as Error).message} />;
