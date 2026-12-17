@@ -41,7 +41,7 @@ export const Footer = () => {
 
     return (
         <footer className="mt-24">
-            <div className={`bg-fmgm-blue relative overflow-hidden rounded-t-[3.5rem] ${imagenDeFondo ? "footer-bg-image" : ""}`}>
+            <div className={`bg-fmgm-blue relative overflow-hidden ${imagenDeFondo ? "footer-bg-image" : ""}`}>
                 {footer.imagen?.url && imagenDeFondo && (
                     <>
                         <img
