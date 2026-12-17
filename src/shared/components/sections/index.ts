@@ -5,3 +5,4 @@ export { TextSliderSection } from './TextSliderSection';
 export { DynamicZone } from './DynamicZone';
 export { Banner } from './Banner';
 export { Cifras } from './Cifras';
+export { ContenidoIndexado } from './ContenidoIndexado';

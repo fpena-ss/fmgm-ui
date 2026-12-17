@@ -13,7 +13,7 @@ export interface VideoEmbed {
 
 export interface IndexedSection {
     id: string;
-    __component: 'about.indexed-section';
+    __component?: 'about.indexed-section';
     titulo: string;
     anchorId: string;
     cuerpo?: BlocksContent;
