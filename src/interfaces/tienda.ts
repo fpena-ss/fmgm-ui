@@ -1,3 +1,4 @@
+import type { SeoData } from '@shared/seo/seo';
 import type { BlocksContent } from "@strapi/blocks-react-renderer";
 import type { Logo } from "./shared";
 import type { BodyComponent, VistaProductos } from "./home";
@@ -18,6 +19,7 @@ export interface TiendaConfig {
     id: string;
     titulo: string;
     descripcion?: BlocksContent;
+    seo?: SeoData | null;
     whatsappNumero: string;
     whatsappMensaje: string;
     vista?: VistaProductos;

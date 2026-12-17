@@ -2,6 +2,7 @@ import qs from 'qs';
 import { buildApiUrl } from '@api/helpers/preview';
 import { bodyPopulate } from '@api/helpers/bodyPopulate';
 import { fetchJson } from '@api/helpers/fetchJson';
+import { seoPopulate } from '@api/services/seo.service';
 
 export const getLineas = async () => {
     const query = qs.stringify({
@@ -34,6 +35,7 @@ export const getLineaPorSlug = async (slug: string) => {
         filters: { slug: { $eq: slug } },
         populate: {
             imagen: { fields: ['url', 'alternativeText'] },
+            seo: seoPopulate,
             Body: bodyPopulate,
         },
     }, { encodeValuesOnly: true });

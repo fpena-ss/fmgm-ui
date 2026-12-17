@@ -1,9 +1,11 @@
+import type { SeoData } from '@shared/seo/seo';
 import type { BodyComponent } from "./home";
 
 export interface Pagina {
     id: string;
     titulo: string;
     slug: string;
+    seo?: SeoData | null;
     Body?: BodyComponent[];
 }
 

@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useSeo } from "@shared/seo/useSeo";
+import { blocksToText } from "@shared/seo/seo";
 import { BlocksRenderer, type BlocksContent } from "@strapi/blocks-react-renderer";
 import { useTiendaConfigQuery, useProductosQuery } from "@api/queries/tienda.query";
 import type { Producto } from "@interfaces/tienda";
@@ -24,6 +26,11 @@ export const Tienda = () => {
     // La vista por defecto viene de Strapi; si la persona elige otra, esa gana.
     const [vistaElegida, setVista] = useState<VistaProductos | null>(null);
     const vista: VistaProductos = vistaElegida ?? config?.vista ?? 'grid';
+    useSeo({
+        titulo: config?.titulo ?? 'Tienda',
+        descripcion: blocksToText(config?.descripcion as unknown as BlocksContent),
+        seo: config?.seo,
+    });
 
     if (isLoading) return <Loading />;
     if (error) return <ErrorMessage message={(error as Error).message} />;

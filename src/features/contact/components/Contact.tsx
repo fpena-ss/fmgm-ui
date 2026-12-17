@@ -5,10 +5,12 @@ import type { ContactUs as ContactUsType } from "@interfaces/contact-us";
 import { Loading } from "@shared/components/Loading";
 import { ErrorMessage } from "@shared/components/ErrorMessage";
 import { DynamicZone } from "@shared/components/sections/DynamicZone";
+import { useSeo } from "@shared/seo/useSeo";
 
 export const Contact = () => {
     const { data, isLoading, error } = useContactUsQuery();
     const contactUs: ContactUsType['data'] = data?.data;
+    useSeo({ titulo: contactUs?.title, seo: contactUs?.seo });
 
     if (isLoading) return <Loading />;
     if (error) return <ErrorMessage message={error.message} />;

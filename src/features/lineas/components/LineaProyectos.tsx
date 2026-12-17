@@ -7,6 +7,8 @@ import { Loading } from "@shared/components/Loading";
 import { ErrorMessage } from "@shared/components/ErrorMessage";
 import { ProyectoCard } from "./ProyectoCard";
 import { DynamicZone } from "@shared/components/sections/DynamicZone";
+import { useSeo } from "@shared/seo/useSeo";
+import { blocksToText } from "@shared/seo/seo";
 
 interface Props {
     slug: string;
@@ -19,6 +21,12 @@ export const LineaProyectos = ({ slug }: Props) => {
     const isLoading = lineaLoading || proyectosLoading;
     const linea = lineaData?.data?.[0];
     const proyectos: Proyecto[] = proyectosData?.data ?? [];
+    useSeo({
+        titulo: linea?.nombre,
+        descripcion: blocksToText(linea?.descripcion),
+        seo: linea?.seo,
+        imagen: linea?.imagen?.url,
+    });
 
     if (isLoading) return <Loading />;
     if (error) return <ErrorMessage message={(error as Error).message} />;

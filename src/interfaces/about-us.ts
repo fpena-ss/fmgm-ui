@@ -1,3 +1,4 @@
+import type { SeoData } from '@shared/seo/seo';
 import type { BlocksContent } from "@strapi/blocks-react-renderer";
 import type { Logo } from "./shared";
 import type { BodyComponent } from "./home";
@@ -25,6 +26,7 @@ export interface AboutUs {
     data: {
         id: string;
         titulo: string;
+        seo?: SeoData | null;
         secciones: IndexedSection[];
         Body?: BodyComponent[];
     }

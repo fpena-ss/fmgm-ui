@@ -1,3 +1,4 @@
+import type { SeoData } from '@shared/seo/seo';
 import type { BlocksContent } from "@strapi/blocks-react-renderer";
 import type { Logo } from "./shared";
 import type { IndexedSection } from "./about-us";
@@ -206,6 +207,7 @@ export type BodyComponent = ContenidoIndexado | Banner | Cifras | Section | Slid
 export interface Home {
     data: {
         id: number;
+        seo?: SeoData | null;
         Body: BodyComponent[];
     }
 }
