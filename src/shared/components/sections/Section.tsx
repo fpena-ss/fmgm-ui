@@ -6,8 +6,8 @@ import { SmartLink } from "@shared/components/SmartLink";
 const IMAGEN_CLASES: Record<string, string> = {
     normal: "max-w-sm img-organica",
     mediana: "w-full max-w-2xl img-organica",
-    ancho: "w-full img-organica",
-    pantalla: "w-full img-organica",
+    ancho: "w-full",
+    pantalla: "w-full",
 };
 
 export const Section = ({ section }: { section: SectionType }) => {
