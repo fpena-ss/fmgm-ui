@@ -1,5 +1,5 @@
 import { PageHero } from "@shared/components/PageHero";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { BlocksRenderer, type BlocksContent } from "@strapi/blocks-react-renderer";
 import { useTiendaConfigQuery, useProductosQuery } from "@api/queries/tienda.query";
 import type { Producto } from "@interfaces/tienda";
@@ -22,11 +22,9 @@ export const Tienda = () => {
     const destacados = productos.filter((p) => p.destacado);
     const resto = productos.filter((p) => !p.destacado);
 
-    const [vista, setVista] = useState<VistaProductos>('grid');
-
-    useEffect(() => {
-        if (config?.vista) setVista(config.vista);
-    }, [config?.vista]);
+    // La vista por defecto viene de Strapi; si la persona elige otra, esa gana.
+    const [vistaElegida, setVista] = useState<VistaProductos | null>(null);
+    const vista: VistaProductos = vistaElegida ?? config?.vista ?? 'grid';
 
     if (isLoading) return <Loading />;
     if (error) return <ErrorMessage message={(error as Error).message} />;
